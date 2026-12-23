@@ -213,7 +213,7 @@
   .card.done:not(.open) > :not(h2) { display: none; }
 
   /* pagina */
-  html { background: var(--tafel); }
+  html { background: var(--tafel); color-scheme: light; }
   body { margin: 0; font-family: "Work Sans", system-ui, sans-serif; color: var(--ink); line-height: 1.5; padding-bottom: env(safe-area-inset-bottom); overflow-x: hidden; }
   .blad { max-width: 1120px; margin: 0 auto; padding: 20px clamp(10px, 3vw, 40px) 48px; }
   .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding: 0 6px; }
@@ -921,14 +921,7 @@ calc();
       if (i === nu) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
-  document.querySelector('.hand').addEventListener('click', e => {
-    const a = e.target.closest('a');
-    if (!a) return;
-    e.preventDefault();
-    history.pushState(null, '', a.getAttribute('href'));
-    toon();
-  });
-  addEventListener('popstate', toon);
+  addEventListener('hashchange', toon);
   toon();
 })();
 </script>
