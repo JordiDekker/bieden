@@ -4,15 +4,15 @@ Scorebord, uitleg en spelregels voor het kaartspel Bieden, in één webpagina.
 
 **[Open de site](https://jordidekker.github.io/bieden/)**
 
-![De pagina Bieden met de menukaarten Spelen, Uitleg, Regels en Punten](docs/screenshot.png)
+![De pagina Bieden met de menukaarten Spelen, Stand, Regels en Punten](docs/screenshot.png)
 
 ## Wat kun je ermee?
 
 | Kaart | Inhoud |
 | --- | --- |
-| ♠️ **Spelen** | Vul per ronde het bod, de troef, de partner, de roem en de kaartpunten in. De pagina rekent uit wie wint en houdt de stand bij. |
-| ♥️ **Uitleg** | Een ronde in zes stappen, voor wie het spel nog leert. |
-| ♣️ **Regels** | Alle regels bij elkaar, van partner vragen tot pandoer. |
+| ♠️ **Spelen** | Vul per ronde het bod, de troef, de partner, de roem en de kaartpunten in. De pagina rekent uit wie wint. |
+| ♥️ **Stand** | De ranglijst, alle gespeelde rondes en de statistieken. Opent vanzelf na het opslaan van een ronde. |
+| ♣️ **Regels** | Een ronde in zes stappen, en daarna alle regels van partner vragen tot pandoer. |
 | ♦️ **Punten** | De rangorde, de puntwaarden, de roem en uitgewerkte voorbeelden. |
 
 Het scorebord heeft ook:
