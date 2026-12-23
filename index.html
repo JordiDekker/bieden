@@ -255,6 +255,8 @@
   .calc-kop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; margin-bottom: 12px; }
   .calc-kop h2 { margin: 0; }
   .deler { background: var(--green-soft); padding: 8px 14px; border-radius: 999px; }
+  .nieuw { background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
+  .ronde { margin-bottom: 36px; }
   .calc { display: grid; gap: 0 56px; }
   .calc > div { min-width: 0; }
   .calc .card { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 20px 0 24px; }
@@ -282,8 +284,8 @@
 </head>
 <body>
 <div class="blad">
-<header class="top"><div class="waaier" aria-hidden="true"><span style="--h:-32deg">B<i>♥&#xFE0E;</i></span><span style="--h:-17deg">9<i>♥&#xFE0E;</i></span><span style="--h:-2deg">A<i>♥&#xFE0E;</i></span><span style="--h:13deg">H<i>♥&#xFE0E;</i></span><span style="--h:28deg">V<i>♥&#xFE0E;</i><em>♥&#xFE0E;</em></span></div><h1>Bieden</h1><p class="stand" id="stand"></p></header>
-<nav class="hand" aria-label="Onderdelen"><a href="#spelen" class=""><span class="hoek" aria-hidden="true">♠&#xFE0E;</span><span class="naam">Spelen</span></a><a href="#uitleg" class="rood"><span class="hoek" aria-hidden="true">♥&#xFE0E;</span><span class="naam">Uitleg</span></a><a href="#regels" class=""><span class="hoek" aria-hidden="true">♣&#xFE0E;</span><span class="naam">Regels</span></a><a href="#punten" class="rood"><span class="hoek" aria-hidden="true">♦&#xFE0E;</span><span class="naam">Punten</span></a></nav>
+<header class="top"><div class="waaier" aria-hidden="true"><span style="--h:-32deg">B<i>♥&#xFE0E;</i></span><span style="--h:-17deg">9<i>♥&#xFE0E;</i></span><span style="--h:-2deg">A<i>♥&#xFE0E;</i></span><span style="--h:13deg">H<i>♥&#xFE0E;</i></span><span style="--h:28deg">V<i>♥&#xFE0E;</i><em>♥&#xFE0E;</em></span></div><h1>Bieden</h1><p class="stand" id="kopstand"></p></header>
+<nav class="hand" aria-label="Onderdelen"><a href="#spelen" class=""><span class="hoek" aria-hidden="true">♠&#xFE0E;</span><span class="naam">Spelen</span></a><a href="#stand" class="rood"><span class="hoek" aria-hidden="true">♥&#xFE0E;</span><span class="naam">Stand</span></a><a href="#regels" class=""><span class="hoek" aria-hidden="true">♣&#xFE0E;</span><span class="naam">Regels</span></a><a href="#punten" class="rood"><span class="hoek" aria-hidden="true">♦&#xFE0E;</span><span class="naam">Punten</span></a></nav>
 <main>
 <div class="paneel" id="p-spelen">
 <div class="calc-kop"><h2>Spelen</h2><div class="deler" id="delerTxt"></div></div>
@@ -301,7 +303,6 @@
         <input type="text" id="n3" maxlength="10" autocomplete="off" placeholder="Speler 4" aria-label="Naam speler 4">
       </div>
       <p class="note">De namen blijven bewaard tot je ze wijzigt. Duo's wisselen per ronde.</p>
-      <div style="text-align:right;margin-top:6px"><button type="button" class="ghost tiny" id="reset">Scores resetten</button></div>
     </details>
   </section>
 <div class="calc">
@@ -410,14 +411,16 @@
     <button type="button" id="save" class="saveBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ronde opslaan</button>
   </section>
 </div>
+</div>
+</div>
+<div class="paneel" id="p-stand" hidden>
+<div class="calc-kop"><h2>Stand</h2><a class="nieuw" href="#spelen">Nieuwe ronde</a></div>
+<div class="calc">
 <div>
   <section class="card board" aria-label="Ranglijst">
     <h2>Ranglijst</h2>
     <ol id="ranglijst"></ol>
     <div class="lead-txt" id="lead">Nog geen rondes gespeeld</div>
-    <div class="row-actions">
-      
-    </div>
   </section>
 </div>
 <div>
@@ -427,13 +430,11 @@
   </section>
 </div>
 </div>
-</div>
-<div class="paneel" id="p-uitleg" hidden>
-<h2>Uitleg</h2>
-<ol class="stappen"><li>Deel de 32 kaarten uit, met de klok mee. De deler schuift elke ronde een plaats door.</li><li>Bied om de beurt, per 10, van 100 tot en met 250. De speler links van de deler begint.</li><li>De hoogste bieder kiest troef en vraagt een kaart.</li><li>Wie die kaart heeft, zegt dat meteen en is de partner. De andere twee zijn de tegenstanders.</li><li>Meld eerst je roem. De hoogste bieder komt uit. Speel alle slagen en volg de gevraagde kleur of speel troef.</li><li>Tel kaartpunten en roem op. Is het bod gehaald, dan winnen de bieders.</li></ol>
+<div style="text-align:right;margin-top:6px"><button type="button" class="ghost tiny" id="reset">Scores resetten</button></div>
 </div>
 <div class="paneel" id="p-regels" hidden>
 <h2>Regels</h2>
+<section class="ronde"><h3>Zo gaat een ronde</h3><ol class="stappen"><li>Deel de 32 kaarten uit, met de klok mee. De deler schuift elke ronde een plaats door.</li><li>Bied om de beurt, per 10, van 100 tot en met 250. De speler links van de deler begint.</li><li>De hoogste bieder kiest troef en vraagt een kaart.</li><li>Wie die kaart heeft, zegt dat meteen en is de partner. De andere twee zijn de tegenstanders.</li><li>Meld eerst je roem. De hoogste bieder komt uit. Speel alle slagen en volg de gevraagde kleur of speel troef.</li><li>Tel kaartpunten en roem op. Is het bod gehaald, dan winnen de bieders.</li></ol></section>
 <div class="kolommen"><section><h3>Spelopzet</h3><ul><li>Vier spelers in twee teams. Partners kunnen op elke plek zitten.</li><li>Er wordt gespeeld met 32 kaarten, van 7 t/m aas.</li><li>Er is geen vast einde. Het spel stopt wanneer de spelers dat zelf besluiten.</li></ul></section><section><h3>Bieden en troef</h3><ul><li>De speler links van de deler begint met bieden.</li><li>Opbieden gaat per 10, van 100 tot en met 250. De eerste bieding is normaal 100.</li><li>Alleen pandoer gaat boven 250, en pandoer op tafel gaat daar weer boven.</li><li>Wie past, mag in die ronde niet meer bieden.</li><li>De hoogste bieder bepaalt de troef en vraagt de partner.</li><li>De hoogste bieder komt uit in de eerste slag.</li></ul></section><section><h3>Roem</h3><ul><li>Alleen de roem van het biedende team telt.</li><li>Meld alle roem voor de eerste slag, ook het stuk. Zo weet iedereen hoeveel kaartpunten er nodig zijn.</li><li>Een kaart uit vier gelijke, zoals vier boeren, mag ook meetellen in een driekaart, vierkaart of vijfkaart.</li><li>Een reeks van meer dan vijf kaarten telt als vijfkaart: 100 punten.</li></ul></section><section><h3>Partner vragen</h3><ul><li>Je mag alleen een aas vragen van een niet-troefkleur die je zelf hebt.</li><li>Heb je de azen van al je niet-troefkleuren, dan vraag je een heer uit een van die kleuren. Heb je ook die heren, dan een vrouw, enzovoort.</li><li>Troef vragen mag nooit.</li><li>Wie de gevraagde kaart heeft, zegt dat meteen, voordat de roem wordt gemeld.</li></ul></section><section><h3>Volgplicht</h3><ul><li>Volg de gevraagde kleur of speel troef. Troeven mag dus ook als je nog kunt volgen.</li><li>Heb je de gevraagde kleur niet, dan mag je alles spelen.</li><li>Wordt troef gevraagd, dan moet je troef spelen. Heb je alleen nog de troefboer als troef, dan hoef je die niet te spelen.</li></ul></section><section><h3>Zitten voor 90</h3><ul><li>Als niemand 100 zegt, mag de deler zitten voor 90.</li><li>De deler en zijn partner moeten dan samen 90 punten halen.</li><li>Zit de deler niet, dan deelt de volgende speler opnieuw.</li></ul></section><section><h3>Pandoer</h3><ul><li>Je speelt alleen tegen de drie anderen en roept het tijdens het bieden.</li><li>Alle slagen: jij +15, elke tegenstander −5.</li><li>Eén of meer slagen verloren: jij −15, elke tegenstander +5.</li><li>Op tafel speel je met open kaarten. Gewonnen: jij +18, elke tegenstander −6. Verloren: jij −18, elke tegenstander +6.</li></ul></section><section><h3>Bod halen</h3><ul><li>Het biedende team haalt het bod met kaartpunten plus roem.</li><li>Bij 100 zonder roem winnen de tegenstanders vanaf 42 kaartpunten.</li><li>Bij hogere biedingen (150, 200, 250) is extra roem nodig.</li><li>Het winnende team krijgt per speler de waarde van het bod, het andere team verliest evenveel.</li><li>Haalt het winnende biedende team alle slagen, dan krijgt het 1 extra punt per speler.</li></ul></section></div>
 </div>
 <div class="paneel" id="p-punten" hidden>
@@ -684,7 +685,7 @@ function buildTable() {
 }
 
 function renderHeader() {
-  el('delerTxt').innerHTML = 'Deler: <strong>' + esc(nm(state.deler)) + '</strong>';
+  el('delerTxt').innerHTML = 'Deler: <strong>' + esc(nm(editIdx === null ? state.deler : state.hist[editIdx].deler ?? state.deler)) + '</strong>';
   el('n0').value = state.names[0] || ''; el('n1').value = state.names[1] || '';
   el('n2').value = state.names[2] || ''; el('n3').value = state.names[3] || '';
   const board = el('board');
@@ -710,7 +711,7 @@ function renderHeader() {
     : leaders.length > 1 ? 'Gelijkstand op ' + top
     : nm(leaders[0]) + ' leidt met ' + top;
   el('ranglijst').innerHTML = board.innerHTML;
-  el('stand').textContent = el('lead').textContent + '. ' + nm(state.deler) + ' deelt ronde ' + (state.hist.length + 1) + '.';
+  el('kopstand').textContent = el('lead').textContent + '. ' + nm(state.deler) + ' deelt ronde ' + (state.hist.length + 1) + '.';
   const ul = el('hist');
   ul.innerHTML = '';
   if (!state.hist.length) { ul.innerHTML = '<p class="note">Nog geen rondes opgeslagen.</p>'; return; }
@@ -759,6 +760,12 @@ function resetRonde() {
   calc();
 }
 
+/* wissel van tab en begin bovenaan het paneel */
+function naar(tab) {
+  location.hash = tab;
+  setTimeout(() => el('p-' + tab).scrollIntoView(), 0);
+}
+
 function saveRonde() {
   const r = compute();
   if (!r.waarsch.length || r.waarsch.every(w => w.startsWith('Zitten'))) {
@@ -781,6 +788,7 @@ function saveRonde() {
     setTimeout(() => { el('toast').hidden = true; }, 2200);
     persist();
     resetRonde();
+    naar('stand');
   } else {
     el('waarsch').textContent = 'Vul eerst de ronde in: ' + r.waarsch.join(' ');
   }
@@ -866,9 +874,9 @@ document.addEventListener('click', e => {
   loadRonde(h.inputs);
   el('cancelEdit').hidden = false;
   calc();
-  el('p-spelen').scrollIntoView();
+  naar('spelen');
 });
-el('cancelEdit').addEventListener('click', () => { editIdx = null; resetRonde(); });
+el('cancelEdit').addEventListener('click', () => { editIdx = null; resetRonde(); naar('stand'); });
 document.addEventListener('click', e => {
   const r = e.target.closest('[data-delround]');
   if (!r) return;
@@ -892,10 +900,11 @@ calc();
 <script>
 /* kaarten als menu: de hash bepaalt welk paneel open is */
 (function () {
-  const ids = ['spelen', 'uitleg', 'regels', 'punten'];
+  const ids = ['spelen', 'stand', 'regels', 'punten'];
   function toon() {
-    const h = location.hash.slice(1);
+    const h = location.hash.slice(1).replace('uitleg', 'regels'); /* oude links */
     const nu = ids.includes(h) ? h : 'spelen';
+    if (nu !== 'spelen' && editIdx !== null) { editIdx = null; resetRonde(); }
     ids.forEach(i => {
       document.getElementById('p-' + i).hidden = i !== nu;
       const a = document.querySelector('.hand a[href="#' + i + '"]');
