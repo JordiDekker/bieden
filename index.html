@@ -213,16 +213,27 @@
   /* pagina */
   html { background: var(--tafel); color-scheme: light; }
   body { margin: 0; font-family: "Onest", system-ui, sans-serif; color: var(--ink); line-height: 1.5; padding-bottom: env(safe-area-inset-bottom); }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(90% 70% at 50% 0%, rgba(255,240,170,.75), rgba(255,240,170,0) 70%), radial-gradient(120% 100% at 50% 40%, rgba(196,120,0,0) 55%, rgba(196,120,0,.24)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1100' viewBox='0 0 1600 1100' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='-7' dy='5' stdDeviation='13' flood-color='%23a86a00' flood-opacity='.3'/%3E%3C/filter%3E%3C/defs%3E%3Cg transform='rotate(-75.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffc624' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(-60.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffd042' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(-45.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffc624' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(-30.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffd042' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(-15.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffc624' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(0.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffd042' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(15.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffc624' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(30.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffd042' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(45.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffc624' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(60.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffd042' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3Cg transform='rotate(75.0 800 1050)'%3E%3Crect x='610' y='90' width='380' height='760' rx='46' fill='%23ffc624' stroke='%23fff' stroke-opacity='.38' stroke-width='2' filter='url(%23s)'/%3E%3C/g%3E%3C/svg%3E") 50% 50% / cover; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(90% 70% at 50% 0%, rgba(255,240,170,.75), rgba(255,240,170,0) 70%), radial-gradient(120% 100% at 50% 40%, rgba(196,120,0,0) 55%, rgba(196,120,0,.24)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cpath d='M0 32 32 0M0 96 96 0M0 160 160 0M32 128 128 32M96 128 128 96M0 96 32 128M0 32 96 128M32 0 128 96M96 0 128 32' stroke='%23fff' stroke-opacity='.22' stroke-width='1.5' fill='none'/%3E%3Cpath d='M12 2C17 7 21 10 21 14 21 16.8 19 18.5 16.8 18.5 15 18.5 13.6 17.6 12.9 16.4 13 19 13.8 20.8 15.5 22h-7C10.2 20.8 11 19 11.1 16.4 10.4 17.6 9 18.5 7.2 18.5 5 18.5 3 16.8 3 14 3 10 7 7 12 2z' transform='translate(17.0 18.6) scale(1.25)' fill='%23fff' fill-opacity='.5'/%3E%3Cpath d='M12 2C17 7 21 10 21 14 21 16.8 19 18.5 16.8 18.5 15 18.5 13.6 17.6 12.9 16.4 13 19 13.8 20.8 15.5 22h-7C10.2 20.8 11 19 11.1 16.4 10.4 17.6 9 18.5 7.2 18.5 5 18.5 3 16.8 3 14 3 10 7 7 12 2z' transform='translate(17.0 17.0) scale(1.25)' fill='%23f3b40c'/%3E%3Cpath d='M12 21C5 15 2 11.5 2 7.8 2 4.9 4.2 3 6.8 3 9 3 10.9 4.2 12 6.2 13.1 4.2 15 3 17.2 3 19.8 3 22 4.9 22 7.8 22 11.5 19 15 12 21z' transform='translate(81.0 18.6) scale(1.25)' fill='%23fff' fill-opacity='.5'/%3E%3Cpath d='M12 21C5 15 2 11.5 2 7.8 2 4.9 4.2 3 6.8 3 9 3 10.9 4.2 12 6.2 13.1 4.2 15 3 17.2 3 19.8 3 22 4.9 22 7.8 22 11.5 19 15 12 21z' transform='translate(81.0 17.0) scale(1.25)' fill='%23f3b40c'/%3E%3Cpath d='M12 2C14 6 17 9.5 20 12 17 14.5 14 18 12 22 10 18 7 14.5 4 12 7 9.5 10 6 12 2z' transform='translate(17.0 82.6) scale(1.25)' fill='%23fff' fill-opacity='.5'/%3E%3Cpath d='M12 2C14 6 17 9.5 20 12 17 14.5 14 18 12 22 10 18 7 14.5 4 12 7 9.5 10 6 12 2z' transform='translate(17.0 81.0) scale(1.25)' fill='%23f3b40c'/%3E%3Cpath d='M12 2.4a4.6 4.6 0 0 1 3.4 7.7 4.6 4.6 0 1 1-2.4 6.3c.1 2.6.9 4.4 2.5 5.6h-7c1.6-1.2 2.4-3 2.5-5.6a4.6 4.6 0 1 1-2.4-6.3A4.6 4.6 0 0 1 12 2.4z' transform='translate(81.0 82.6) scale(1.25)' fill='%23fff' fill-opacity='.5'/%3E%3Cpath d='M12 2.4a4.6 4.6 0 0 1 3.4 7.7 4.6 4.6 0 1 1-2.4 6.3c.1 2.6.9 4.4 2.5 5.6h-7c1.6-1.2 2.4-3 2.5-5.6a4.6 4.6 0 1 1-2.4-6.3A4.6 4.6 0 0 1 12 2.4z' transform='translate(81.0 81.0) scale(1.25)' fill='%23f3b40c'/%3E%3C/svg%3E") 50% 0 / 128px; }
   .blad { max-width: 1120px; margin: 0 auto; padding: 24px clamp(10px, 3vw, 40px) 48px; }
-  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding: 0 6px; }
   h1, .paneel > h2, .naam, .calc-kop h2, .rij b { font-weight: 700; letter-spacing: -.035em; }
-  h1 { margin: 0; font-size: clamp(3.4rem, 11vw, 8rem); font-weight: 800; letter-spacing: -.06em; line-height: .95; }
-  .top p { margin: 0; font-size: 1.1rem; font-weight: 500; max-width: 30ch; }
-  .hand { display: flex; gap: clamp(8px, 1.4vw, 16px); padding: clamp(24px, 4vw, 44px) 0 clamp(10px, 1.4vw, 16px); }
+  .top { --w: clamp(48px, 15.5vw, 180px); position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(150px, 25vw, 290px); padding: 0 6px clamp(18px, 2.6vw, 32px); }
+  .top::before { content: ""; position: absolute; inset: -40px 30% -30px -60px; background: radial-gradient(closest-side, rgba(255,214,84,.95), rgba(255,214,84,0)); }
+  h1, .stand { position: relative; }
+  h1 { margin: 0 0 .1em -.04em; font-size: clamp(3.2rem, 15vw, 11rem); font-weight: 800; letter-spacing: -.065em; line-height: .82; }
+  .stand { margin: 0; font-size: clamp(1rem, 1.9vw, 1.35rem); font-weight: 600; line-height: 1.35; max-width: calc(100% - var(--w) * 2.9); text-wrap: balance; }
+  .waaier { position: absolute; right: calc(var(--w) * .95); bottom: calc(var(--w) * -.3); width: var(--w); aspect-ratio: 5 / 7; }
+  .waaier span {
+    position: absolute; inset: 0; box-sizing: border-box; padding: 9% 10%; background: #fff; color: var(--red); border-radius: calc(var(--w) * .11);
+    box-shadow: 0 0 0 1px rgba(120,60,0,.06), -5px 8px 22px rgba(120,70,0,.28); font-size: calc(var(--w) * .25); font-weight: 700; line-height: .95; letter-spacing: -.04em;
+    transform-origin: 50% 135%; transform: rotate(var(--h)); animation: uitwaaieren .7s cubic-bezier(.2,.9,.3,1);
+  }
+  .waaier i { display: block; font-style: normal; font-size: .8em; }
+  .waaier em { position: absolute; right: 9%; bottom: 7%; font-style: normal; font-size: 2.3em; line-height: .8; }
+  @keyframes uitwaaieren { from { transform: rotate(0deg); } }
+  .hand { position: relative; display: flex; gap: clamp(8px, 1.4vw, 16px); padding: 0 0 clamp(10px, 1.4vw, 16px); }
   .hand a {
     flex: 1 1 0; min-width: 0; min-height: clamp(104px, 15vw, 168px); box-sizing: border-box; background: #fff; color: var(--ink); text-decoration: none;
-    border-radius: 24px; padding: clamp(12px, 1.6vw, 20px); box-shadow: 0 6px 20px rgba(120,76,0,.14);
+    border-radius: 24px; padding: clamp(12px, 1.6vw, 20px); box-shadow: 0 0 22px rgba(120,70,0,.24);
     display: flex; flex-direction: column; justify-content: space-between; transition: background .2s, color .2s;
   }
   .hand a.rood { color: var(--red); }
@@ -230,7 +241,7 @@
   .hoek { font-size: clamp(1.4rem, 4.6vw, 3.4rem); line-height: .9; }
   .naam { font-size: clamp(1.02rem, 3.1vw, 2.2rem); line-height: 1; }
   :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-  .paneel { background: #fff; border-radius: 30px; padding: clamp(18px, 4vw, 48px); scroll-margin-top: 12px; box-shadow: 0 10px 40px rgba(120,76,0,.16); }
+  .paneel { position: relative; background: #fff; border-radius: 30px; padding: clamp(18px, 4vw, 48px); scroll-margin-top: 12px; box-shadow: 0 10px 40px rgba(120,76,0,.16); }
   .paneel > h2, .calc-kop h2 { margin: 0 0 20px; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; }
   .paneel h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; }
   .paneel ul:not(.hist), .stappen { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
@@ -265,12 +276,12 @@
     .calc > div:nth-child(3) { grid-column: 1; grid-row: 2; }
     .calc > div:nth-child(4) { grid-column: 1 / -1; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="blad">
-<header class="top"><h1>Bieden</h1><p>Kies een kaart: speel een ronde, leer het spel of zoek een regel op.</p></header>
+<header class="top"><div class="waaier" aria-hidden="true"><span style="--h:-32deg">V<i>♥&#xFE0E;</i></span><span style="--h:-17deg">H<i>♥&#xFE0E;</i></span><span style="--h:-2deg">A<i>♥&#xFE0E;</i></span><span style="--h:13deg">9<i>♥&#xFE0E;</i></span><span style="--h:28deg">B<i>♥&#xFE0E;</i><em>♥&#xFE0E;</em></span></div><h1>Bieden</h1><p class="stand" id="stand"></p></header>
 <nav class="hand" aria-label="Onderdelen"><a href="#spelen" class=""><span class="hoek" aria-hidden="true">♠&#xFE0E;</span><span class="naam">Spelen</span></a><a href="#uitleg" class="rood"><span class="hoek" aria-hidden="true">♥&#xFE0E;</span><span class="naam">Uitleg</span></a><a href="#regels" class=""><span class="hoek" aria-hidden="true">♣&#xFE0E;</span><span class="naam">Regels</span></a><a href="#punten" class="rood"><span class="hoek" aria-hidden="true">♦&#xFE0E;</span><span class="naam">Punten</span></a></nav>
 <main>
 <div class="paneel" id="p-spelen">
@@ -721,6 +732,7 @@ function renderHeader() {
     : leaders.length > 1 ? 'Gelijkstand op ' + top
     : nm(leaders[0]) + ' leidt met ' + top;
   el('ranglijst').innerHTML = board.innerHTML;
+  el('stand').textContent = el('lead').textContent + '. ' + nm(state.deler) + ' deelt ronde ' + (state.hist.length + 1) + '.';
   const ul = el('hist');
   ul.innerHTML = '';
   if (!state.hist.length) { ul.innerHTML = '<p class="note">Nog geen rondes opgeslagen.</p>'; return; }
