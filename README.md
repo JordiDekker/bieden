@@ -1,0 +1,58 @@
+# Bieden ♠️♥️♣️♦️
+
+Scorebord, uitleg en spelregels voor het kaartspel Bieden, in één webpagina.
+
+**[Open de site](https://jordidekker.github.io/bieden/)**
+
+![De pagina Bieden met de menukaarten Spelen, Uitleg, Regels en Punten](docs/screenshot.png)
+
+## Wat kun je ermee?
+
+| Kaart | Inhoud |
+| --- | --- |
+| ♠️ **Spelen** | Vul per ronde het bod, de troef, de partner, de roem en de kaartpunten in. De pagina rekent uit wie wint en houdt de stand bij. |
+| ♥️ **Uitleg** | Een ronde in zes stappen, voor wie het spel nog leert. |
+| ♣️ **Regels** | Alle regels bij elkaar, van partner vragen tot pandur. |
+| ♦️ **Punten** | De rangorde, de puntwaarden, de roem en uitgewerkte voorbeelden. |
+
+Het scorebord heeft ook:
+
+- een ranglijst en een overzicht van alle gespeelde rondes
+- rondes achteraf bewerken of verwijderen
+- statistieken: het winstpercentage per speler als bieder of partner, en hoe vaak elk duo won
+
+## Het spel in het kort
+
+Bieden speel je met vier spelers en 32 kaarten, van 7 t/m aas. De hoogste bieder kiest de troef en vraagt een kaart. Wie die kaart heeft, is de partner. Samen proberen ze het bod te halen met kaartpunten en roem.
+
+| Bod | Punten per speler |
+| --- | ---: |
+| 100 t/m 140 | 2 |
+| 150 t/m 190 | 3 |
+| 200 t/m 240 | 4 |
+| 250 | 5 |
+
+De winnaars krijgen deze punten, de verliezers raken er evenveel kwijt.
+
+## Lokaal gebruiken
+
+Er is niets te installeren of te bouwen. Download de code en open `index.html` in je browser:
+
+```bash
+git clone https://github.com/JordiDekker/bieden.git
+cd bieden
+open index.html   # macOS; dubbelklik op Windows of Linux
+```
+
+## Techniek
+
+- Eén bestand: `index.html` bevat alle HTML, CSS, JavaScript en afbeeldingen van de pagina.
+- Geen frameworks, externe lettertypen of andere bestanden van buitenaf.
+- Werkt op telefoon, tablet en computer.
+
+> [!NOTE]
+> Namen en scores worden alleen in je eigen browser bewaard (`localStorage`). Ze worden nergens naartoe gestuurd en zijn niet zichtbaar op andere apparaten. Wis je de browsergegevens, dan is de stand weg.
+
+## Licentie
+
+[MIT](LICENSE)
