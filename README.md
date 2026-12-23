@@ -27,12 +27,15 @@ Bieden speel je met vier spelers en 32 kaarten, van 7 t/m aas. De hoogste bieder
 
 | Bod | Punten per speler |
 | --- | ---: |
+| Zitten voor 90 | 2 |
 | 100 t/m 140 | 2 |
 | 150 t/m 190 | 3 |
 | 200 t/m 240 | 4 |
 | 250 | 5 |
+| Pandoer | 15 |
+| Pandoer op tafel | 18 |
 
-De winnaars krijgen deze punten, de verliezers raken er evenveel kwijt.
+De winnaars krijgen deze punten, de verliezers raken er evenveel kwijt. Bij pandoer speelt de bieder alleen en gelden de punten voor de bieder. Elke tegenstander krijgt of verliest dan een derde: 5 of 6.
 
 ## Lokaal gebruiken
 
