@@ -12,7 +12,7 @@ Scorebord, uitleg en spelregels voor het kaartspel Bieden, in één webpagina.
 | --- | --- |
 | ♠️ **Spelen** | Vul per ronde het bod, de troef, de partner, de roem en de kaartpunten in. De pagina rekent uit wie wint en houdt de stand bij. |
 | ♥️ **Uitleg** | Een ronde in zes stappen, voor wie het spel nog leert. |
-| ♣️ **Regels** | Alle regels bij elkaar, van partner vragen tot pandur. |
+| ♣️ **Regels** | Alle regels bij elkaar, van partner vragen tot pandoer. |
 | ♦️ **Punten** | De rangorde, de puntwaarden, de roem en uitgewerkte voorbeelden. |
 
 Het scorebord heeft ook:
