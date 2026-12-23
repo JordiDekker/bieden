@@ -48,6 +48,7 @@
   .row-actions { display: flex; justify-content: center; margin-top: 6px; }
   .ghost { background: none; border: 0; color: var(--muted); font: inherit; font-size: .85rem; padding: 8px 10px; cursor: pointer; border-radius: 10px; }
   .ghost:active { background: var(--chip); }
+  .ghost:disabled { opacity: .35; cursor: not-allowed; }
 
   /* namen */
   details summary { cursor: pointer; font-weight: 700; font-size: .95rem; min-height: 44px; display: flex; align-items: center; list-style: none; }
@@ -333,7 +334,7 @@
       <button type="button" data-seg="bod" data-val="zit" aria-pressed="false" id="zitBtn">Deler zit (90)</button>
     </div>
     <label class="switch" id="niemandLbl" hidden style="margin-top:8px">Niemand zei 100 <input type="checkbox" id="niemand100"></label>
-    <p class="note">Opbieden gaat per 10, van 100 tot en met 250. Zitten voor 90 kan alleen als niemand 100 zei.</p>
+    <p class="note">Opbieden gaat per 10, van 100 tot en met 250. Zitten voor 90 kan alleen als niemand 100 zei. De deler is dan de bieder.</p>
   </section>
   <section class="card">
     <h2><span class="n">2</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-2-10-5 4-4-6-4 6-5-4z"/></svg>Troef</h2>
@@ -382,8 +383,8 @@
   <section class="card" id="uitslagCard">
     <h2><span class="n">5</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Uitslag</h2>
     <div class="sub-h" id="kaartLabel">Kaartpunten tegenstanders</div>
-    <div class="kaartBig" id="kaartBox"><input type="number" id="kaartNum" inputmode="numeric" min="0" max="141" value="0" aria-label="Kaartpunten tegenstanders"><span>van 141</span></div>
-    <input type="hidden" id="kaart" value="0">
+    <div class="kaartBig" id="kaartBox"><input type="number" id="kaartNum" inputmode="numeric" min="0" max="141" value="" placeholder="–" aria-label="Kaartpunten tegenstanders"><span>van 141</span></div>
+    <input type="hidden" id="kaart" value="">
     <p class="note" id="drempelTxt"></p>
 
     
@@ -516,10 +517,11 @@ function compute() {
   if (el('troef').value === '') waarsch.push('Kies de troef.');
   if (bod !== 'pandur' && pa === null && el('partner').value === '') waarsch.push('Kies je teamgenoot (de gevraagde kaart).');
   if (bod !== 'pandur' && pa !== null && el('vraagKleur').value === '') waarsch.push('Kies de gevraagde kleur.');
+  if (bod !== 'pandur' && el('kaart').value === '') waarsch.push('Vul de kaartpunten van de tegenstanders in.');
   if (el('vraagKleur').value !== '' && el('vraagKleur').value === el('troef').value) waarsch.push('Troef kan niet gevraagd worden.');
 
   const award = (list, amount) => list.forEach(i => { pts[i] += amount; });
-  let winners = [], uitleg = '', nodig = null, made = false;
+  let winners = [], uitleg = '', made = false;
 
   if (bod === 'pandur') {
     const u = el('pandurUitslag').value;
@@ -530,7 +532,6 @@ function compute() {
     made = winners === duoB;
   } else {
     const thr = bodZit ? 90 : parseInt(bod, 10);
-    nodig = Math.max(0, thr - teamB);
     made = teamB >= thr;
     if (bodZit) {
       winners = made ? duoB : duoO;
@@ -552,7 +553,7 @@ function compute() {
       uitleg = 'Bod ' + thr + ' niet gehaald: tegenstanders krijgen ' + winPts(thr) + ' punten, het biedende duo verliest hetzelfde.';
     }
   }
-  return {bi, pa, duoB, duoO, bod, bodZit, kB, kO, roemB, teamB, alle, winners, pts, made, nodig, uitleg, waarsch};
+  return {bi, pa, duoB, duoO, bod, bodZit, kB, kO, roemB, teamB, alle, winners, pts, made, uitleg, waarsch};
 }
 
 const names = list => list.map(nm).join(' en ');
@@ -564,9 +565,11 @@ function drempel(vanaf) {
 }
 
 function buildSegs() {
+  const zit = el('bod').value === 'zit';
+  if (zit) el('bieder').value = String(editIdx === null ? state.deler : state.hist[editIdx].deler ?? state.deler);
   const {bi} = duoOf();
   el('biederSeg').innerHTML = [0, 1, 2, 3].map(i =>
-    `<button type="button" data-seg="bieder" data-val="${i}" aria-pressed="false">${esc(nm(i))}</button>`).join('');
+    `<button type="button" data-seg="bieder" data-val="${i}" aria-pressed="false"${zit && i !== bi ? ' disabled' : ''}>${esc(nm(i))}</button>`).join('');
   const opts = [0, 1, 2, 3].filter(i => i !== bi);
   el('partnerSeg').innerHTML = opts.map(i =>
     `<button type="button" data-seg="partner" data-val="${i}" aria-pressed="false">${esc(nm(i))}</button>`).join('')
@@ -604,20 +607,13 @@ function syncSegs() {
 function calc() {
   buildSegs();
   syncSegs();
-  const bodNow = el('bod').value;
-  const thrNow = bodNow === 'zit' ? (el('niemand100').checked ? 90 : 100) : parseInt(bodNow, 10);
-  const roemNow = roemOf('sp');
-  const sl = el('kaart');
-  const maxS = Number.isNaN(thrNow) ? 141 : Math.max(0, Math.min(141, 142 - thrNow + roemNow));
-  sl.max = maxS;
-  el('kaartNum').max = maxS;
-  if (document.activeElement === el('kaartNum')) sl.value = Math.min(maxS, num('kaartNum'));
-  if (num('kaart') > maxS) sl.value = maxS;
-  if (document.activeElement !== el('kaartNum')) el('kaartNum').value = sl.value;
-  const kOnow = num('kaart');
-  if (kOnow !== lastKO) { lastKO = kOnow; el('alle').checked = kOnow === 0; }
-  el('alle').disabled = kOnow > 0;
-  if (kOnow > 0) el('alle').checked = false;
+  const kaart = el('kaart'), kaartNum = el('kaartNum');
+  if (document.activeElement === kaartNum) kaart.value = kaartNum.value === '' ? '' : Math.min(141, num('kaartNum'));
+  else kaartNum.value = kaart.value;
+  const nul = kaart.value !== '' && num('kaart') === 0;
+  if (kaart.value !== lastKO) { lastKO = kaart.value; el('alle').checked = nul; }
+  el('alle').disabled = !nul;
+  if (!nul) el('alle').checked = false;
 
   const r = compute();
   const thrO = r.bodZit ? 90 : parseInt(r.bod, 10);
@@ -635,6 +631,7 @@ function calc() {
   el('uitslagBox').classList.toggle('wacht', blockers.length > 0);
   if (blockers.length) {
     el('winTxt').textContent = 'Vul de ronde in';
+    el('uitleg').textContent = '';
     el('ptsTxt').style.whiteSpace = 'pre-line';
     el('ptsTxt').textContent = blockers.map(b => '• ' + b).join('\n');
     el('ptsTxt').className = 'uitslagPunten';
@@ -645,8 +642,6 @@ function calc() {
   ['kaartLabel', 'kaartBox', 'drempelTxt', 'alleLbl'].forEach(i => { el(i).hidden = pandNow; });
   const missing = [0, 1, 2, 3].filter(i => { const v = (state.names[i] || '').trim(); return v === '' || v === 'Speler ' + (i + 1); }).length;
   document.querySelector('#namenCard summary').textContent = 'Namen van de vier spelers' + (missing ? ' (' + missing + ' nog niet ingevuld)' : '');
-  const troefOk = el('troef').value !== '';
-  const partnerOk = el('bod').value === 'pandur' || el('partner').value !== '';
   renderHeader();
 }
 
@@ -670,7 +665,7 @@ function buildStats() {
     const pct = rs.length ? Math.round(w / rs.length * 100) + '%' : '–';
     return '<div class="srow"><span>' + esc(nm(i)) + '</span><span>' + pct + ' · ' + w + ' van ' + rs.length + ' rondes</span></div>';
   }).join('');
-  return '<div class="stats"><h3>Samen gespeeld</h3>' + rows + '<h3>Winstpercentage als bieder</h3>' + per + '</div>';
+  return '<div class="stats"><h3>Samen gespeeld</h3>' + rows + '<h3>Winstpercentage als bieder of partner</h3>' + per + '</div>';
 }
 
 function buildTable() {
@@ -683,20 +678,9 @@ function buildTable() {
     const bodT = hasInfo ? bits.slice(1).join(' · ').replace(/Pandur$/, 'Pandoer') : ''; /* oude rondes */
     const duoN = x.duo && x.duo[1] !== undefined ? 'met ' + nm(x.duo[1]) : 'alleen';
     const cells = '<td>' + (x.win === undefined ? '–' : (x.win ? 'Gewonnen' : 'Verloren')) + '</td>';
-    return '<tr><td><span class="rnd">' + n + '</span></td><td class="l"><b>' + esc(who) + '</b><div class="b">' + esc(duoN) + (bodT ? ' · ' + esc(bodT) : '') + '</div></td>' + cells + '<td>' + (x.inputs ? '<button type="button" class="ghost" data-editround="' + i + '" aria-label="Bewerk ronde">' + ICO.edit + '</button>' : '') + '<button type="button" class="ghost" data-delround="' + i + '" aria-label="Verwijder ronde">' + ICO.trash + '</button></td></tr>';
+    return '<tr><td><span class="rnd">' + n + '</span></td><td class="l"><b>' + esc(who) + '</b><div class="b">' + esc(duoN) + (bodT ? ' · ' + esc(bodT) : '') + '</div></td>' + cells + '<td>' + (x.inputs ? '<button type="button" class="ghost" data-editround="' + i + '" aria-label="Bewerk ronde">' + ICO.edit + '</button>' : '') + '<button type="button" class="ghost" data-delround="' + i + '" aria-label="Verwijder ronde"' + (editIdx !== null ? ' disabled' : '') + '>' + ICO.trash + '</button></td></tr>';
   }).join('');
   return '<div class="tbl-wrap"><table class="tbl"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
-}
-
-function buildTableOld() {
-  const head = '<tr><th>Ronde</th><th class="l">Bieder · bod</th>' + [0, 1, 2, 3].map(i => '<th>' + esc(nm(i)) + '</th>').join('') + '</tr>';
-  const rows = state.hist.map((x, i) => ({x, n: i + 1})).reverse().map(({x, n}) => {
-    const p = x.pts || [0, 0, 0, 0];
-    const cells = p.map(v => '<td class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : '') + '">' + (v > 0 ? '+' : '') + v + '</td>').join('');
-    return '<tr><td>' + n + '</td><td class="l">' + esc(x.info || x.label) + '</td>' + cells + '</tr>';
-  }).join('');
-  const foot = '<tr><td></td><td class="l">Totaal</td>' + state.totals.map(v => '<td>' + v + '</td>').join('') + '</tr>';
-  return '<div class="tbl-wrap"><table class="tbl"><thead>' + head + '</thead><tbody>' + rows + '</tbody><tfoot>' + foot + '</tfoot></table></div>';
 }
 
 function renderHeader() {
@@ -731,18 +715,6 @@ function renderHeader() {
   ul.innerHTML = '';
   if (!state.hist.length) { ul.innerHTML = '<p class="note">Nog geen rondes opgeslagen.</p>'; return; }
   ul.innerHTML = buildTable() + buildStats();
-  return;
-  state.hist.map((x, i) => ({x, n: i + 1})).reverse().forEach(({x, n}) => {
-    const li = document.createElement('li');
-    const rd = document.createElement('b');
-    rd.textContent = 'Ronde ' + n;
-    const tx = document.createElement('div');
-    tx.style.marginTop = '3px';
-    tx.textContent = x.label;
-    li.appendChild(rd);
-    li.appendChild(tx);
-    ul.appendChild(li);
-  });
 }
 
 function snapshotRonde() {
@@ -755,6 +727,7 @@ function loadRonde(s) {
   ['bieder', 'bod', 'troef', 'vraagKleur', 'vraagRang', 'partner', 'pandurUitslag', 'kaart'].forEach(k => { el(k).value = s[k]; });
   el('niemand100').checked = !!s.niemand100;
   el('alle').checked = !!s.alle;
+  lastKO = el('kaart').value;
   Object.keys(s.roem || {}).forEach(id => {
     const inp = el(id);
     if (!inp) return;
@@ -779,7 +752,7 @@ function resetRonde() {
   el('niemand100').checked = false;
   el('alle').checked = false;
   lastKO = null;
-  el('kaart').value = 0;
+  el('kaart').value = '';
   document.querySelectorAll('#roemBlocks input').forEach(i => {
     if (i.type === 'checkbox') i.checked = false; else i.value = 0;
   });
@@ -871,13 +844,15 @@ el('reset').addEventListener('click', () => {
 document.querySelectorAll('input,select').forEach(e => {
   if (e.id && /^(n[0-3]|bodNum)$/.test(e.id)) return;
   e.addEventListener('input', calc);
-  e.addEventListener('change', calc);
+  /* bij kaartNum valt change samen met de klik op een andere knop; opnieuw opbouwen zou die klik laten vervallen */
+  if (e.id !== 'kaartNum') e.addEventListener('change', calc);
 });
 el('bodNum').addEventListener('change', () => {
   const raw = parseInt(el('bodNum').value, 10);
   if (!Number.isNaN(raw)) el('bod').value = String(Math.min(250, Math.max(100, Math.round(raw / 10) * 10)));
   calc();
 });
+el('kaartNum').addEventListener('blur', () => { el('kaartNum').value = el('kaart').value; });
 el('geenRoem').addEventListener('click', () => {
   document.querySelectorAll('#roemBlocks input').forEach(i => { if (i.type === 'checkbox') i.checked = false; else i.value = 0; });
   calc();
