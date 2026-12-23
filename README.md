@@ -10,20 +10,20 @@ Scorebord, uitleg en spelregels voor het kaartspel Bieden, in één webpagina.
 
 | Kaart | Inhoud |
 | --- | --- |
-| ♠️ **Spelen** | Vul per ronde het bod, de troef, de partner, de roem en de kaartpunten in. De pagina rekent uit wie wint. |
+| ♠️ **Spelen** | Vul per ronde het bod, de troef, de maat, de roem en de kaartpunten in. De pagina rekent uit wie wint. |
 | ♥️ **Stand** | De ranglijst, alle gespeelde rondes en de statistieken. Opent vanzelf na het opslaan van een ronde. |
-| ♣️ **Regels** | Een ronde in zes stappen, en daarna alle regels van partner vragen tot pandoer. |
+| ♣️ **Regels** | Een ronde in zes stappen, en daarna alle regels van maat vragen tot pandoer. |
 | ♦️ **Punten** | De rangorde, de puntwaarden, de roem en uitgewerkte voorbeelden. |
 
 Het scorebord heeft ook:
 
 - een ranglijst en een overzicht van alle gespeelde rondes
 - rondes achteraf bewerken of verwijderen
-- statistieken: het winstpercentage per speler als bieder of partner, en hoe vaak elk duo won
+- statistieken: het winstpercentage per speler als bieder of maat, en hoe vaak elk duo won
 
 ## Het spel in het kort
 
-Bieden speel je met vier spelers en 32 kaarten, van 7 t/m aas. De hoogste bieder kiest de troef en vraagt een kaart. Wie die kaart heeft, is de partner. Samen proberen ze het bod te halen met kaartpunten en roem.
+Bieden speel je met vier spelers en 32 kaarten, van 7 t/m aas. De hoogste bieder kiest de troef en vraagt een kaart. Wie die kaart heeft, is de maat: de teamgenoot van de bieder in die ronde. Samen proberen ze het bod te halen met kaartpunten en roem.
 
 | Bod | Punten per speler |
 | --- | ---: |
