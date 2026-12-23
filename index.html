@@ -271,10 +271,17 @@
   .uitslagPunten.ok { color: var(--ink); }
   .toast { white-space: nowrap; }
   @media (min-width: 860px) {
-    .calc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; }
-    .calc > div:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
-    .calc > div:nth-child(3) { grid-column: 1; grid-row: 2; }
-    .calc > div:nth-child(4) { grid-column: 1 / -1; }
+    /* stapnaam links, inhoud rechts */
+    .calc .card { --naam: 230px; position: relative; padding: 28px 0 32px var(--naam); }
+    .calc .card > h2 { position: absolute; left: 0; top: 28px; width: calc(var(--naam) - 30px); margin: 0; }
+    .calc .card.done:not(.open) { padding-block: 22px; }
+    .calc .card.done:not(.open) > h2 { position: static; width: auto; margin-left: calc(var(--naam) * -1); }
+    #biederSeg { grid-template-columns: repeat(4, minmax(0, 1fr)); } #partnerSeg { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    #bodQuick { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .rblock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+    .rblock > .sub-h, .rblock > .chips { grid-column: 1 / -1; } .rblock > .sub-h { margin-top: 0; }
+    .rblock .stepper { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; } .rblock .sc { justify-content: space-between; }
+    .chips { grid-template-columns: repeat(5, minmax(0, 1fr)); } .chip { justify-content: space-between; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
