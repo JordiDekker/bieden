@@ -11,7 +11,7 @@
   :root {
     --tafel: #ffca2c; --card: #fff; --ink: #1c1a2e; --muted: #5f5c70; --line: #ebeaf0;
     --green: #1c1a2e; --green-2: #1c1a2e; --green-soft: #fff1c4; --gold: #ffca2c;
-    --red: #dc2438; --chip: #f4f3f7; --radius: 16px; --shadow: 0 8px 24px rgba(28,26,46,.2);
+    --red: #dc2438; --win: #15803d; --chip: #f4f3f7; --radius: 16px; --shadow: 0 8px 24px rgba(28,26,46,.2);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; } /* geen zoom bij dubbeltikken */
   [hidden] { display: none !important; }
@@ -21,10 +21,6 @@
   .card h2 {
     font-size: .95rem; margin: 0 0 14px; font-weight: 800; letter-spacing: -.01em;
     display: flex; align-items: center; gap: 10px;
-  }
-  .card h2 .n {
-    display: inline-grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 10px;
-    background: var(--green); color: #fff; font-size: .85rem; font-weight: 800;
   }
   .sub-h { font-size: .84rem; color: var(--muted); margin: 16px 0 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
   .sub-h:first-of-type { margin-top: 0; }
@@ -79,6 +75,12 @@
   }
   .seg button:disabled { opacity: .35; cursor: not-allowed; }
   #uitslagSeg button { min-height: 64px; } #uitslagSeg small { display: block; font-size: .8rem; font-weight: 500; }
+  /* groen voor gewonnen, rood voor verloren */
+  .uitkomst button { --kleur: var(--win); color: var(--kleur); }
+  .uitkomst button[data-val$="verloren"] { --kleur: var(--red); }
+  .uitkomst button small { color: var(--ink); }
+  .uitkomst button[aria-pressed="true"] { background: var(--kleur); }
+  .uitkomst button[aria-pressed="true"], .uitkomst button[aria-pressed="true"] small { color: #fff; }
   .suit button { font-size: 1.7rem; min-height: 60px; }
   .suit button.red { color: var(--red); }
   .suit button[aria-pressed="true"].red { color: #fff; background: var(--red); }
@@ -121,11 +123,10 @@
   .saveBtn { width: 100%; min-height: 54px; margin-top: 14px; border: 0; border-radius: 16px; color: #fff; font: inherit; font-weight: 800; font-size: 1.05rem; background: var(--green); cursor: pointer; }
   .saveBtn:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; }
   .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
-  .ic-h { color: var(--green); }
+  .ic-h { color: var(--green); width: 22px; height: 22px; }
   .ghost .ic { width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px; }
   .saveBtn .ic { margin-right: 8px; vertical-align: -4px; }
   #namenCard summary { font-size: .82rem; color: var(--muted); font-weight: 600; }
-  .tiny { font-size: .72rem; padding: 4px 8px; min-height: 0; }
   .tbl td { vertical-align: middle; overflow-wrap: anywhere; }
   .srow span { overflow-wrap: anywhere; }
   .tbl td .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; min-width: 32px; padding: 4px; margin: 0; }
@@ -209,6 +210,23 @@
   .tegels span { display: block; font-size: .92rem; font-weight: 600; }
   .tegels b { display: block; font-size: 1.7rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .tegels small { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  .wissen { border-top: 1px solid var(--line); padding-top: 24px; text-align: center; }
+  .wissen button { min-height: 52px; padding: 10px 24px; border: 2px solid var(--red); border-radius: 16px; background: #fff; color: var(--red); font: inherit; font-weight: 700; cursor: pointer; }
+  .wissen button.zeker { background: var(--red); color: #fff; }
+
+  /* melding na het opslaan van een ronde */
+  .klaar { width: min(440px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 24px 20px 20px; border: 0; border-radius: 24px; color: var(--ink); box-shadow: 0 20px 60px rgba(28,26,46,.4); }
+  .klaar::backdrop { background: rgba(28,26,46,.6); }
+  .klaar h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.03em; }
+  .klaar h2 .ic { width: 40px; height: 40px; padding: 8px; border-radius: 50%; background: var(--win); color: #fff; stroke-width: 3; }
+  .klaar p { margin: 14px 0; font-weight: 600; overflow-wrap: anywhere; }
+  .klaar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .klaar li { display: grid; grid-template-columns: minmax(0, 1fr) 3.5em 3.5em; align-items: center; padding: 9px 14px; border-radius: 14px; background: var(--chip); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .klaar li > :not(:first-child) { text-align: right; }
+  .klaar li b { font-size: 1.2rem; }
+  .klaar .kop { padding-block: 0; background: none; font-size: .85rem; color: var(--muted); }
+  .klaar .plus { color: var(--win); } .klaar .min { color: var(--red); }
+  .klaar .naarStand { display: block; width: 100%; min-height: 48px; margin-top: 6px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: var(--green); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; box-shadow: var(--shadow); z-index: 20; }
 
   /* pagina */
@@ -222,6 +240,7 @@
   h1, .stand { position: relative; }
   h1 { margin: 0 0 .1em -.04em; font-size: clamp(3.2rem, 15vw, 11rem); font-weight: 800; letter-spacing: -.045em; line-height: .82; }
   .stand { margin: 0; font-size: clamp(1rem, 1.9vw, 1.35rem); font-weight: 600; line-height: 1.35; max-width: calc(100% - var(--w) * 2.9); text-wrap: balance; }
+  .stand b { display: block; font-weight: 800; }
   .waaier { position: absolute; right: calc(var(--w) * .95); bottom: calc(var(--w) * -.3); width: var(--w); aspect-ratio: 5 / 7; }
   .waaier span {
     position: absolute; inset: 0; box-sizing: border-box; padding: 9% 10%; background: #fff; color: var(--red); border-radius: calc(var(--w) * .11);
@@ -268,7 +287,7 @@
   .namenSec { background: var(--chip); border: 0; box-shadow: none; margin-bottom: 20px; }
   .names input, #plekSeg button:not([aria-pressed="true"]) { background: #fff; }
   #plekSeg small { margin-right: 6px; opacity: .65; }
-  .calc .card h2 { font-size: 1.2rem; font-weight: 700; } .card h2 .n { border-radius: 50%; }
+  .calc .card h2 { font-size: 1.2rem; font-weight: 700; }
   .seg button, .bodwrap button, .chip, .names input { border-color: transparent; border-radius: 16px; }
   .bodval, .stepper, .uitslagBox, .board li, .srow { border-radius: 16px; }
   .sub-h, .colH, .tbl th { text-transform: none; letter-spacing: 0; font-size: .92rem; }
@@ -287,8 +306,7 @@
     .chips { grid-template-columns: repeat(5, minmax(0, 1fr)); } .chip { justify-content: space-between; }
   }
   /* raakvlakken van minstens 40px en leesbare kleine tekst */
-  .ghost, .tiny, .sc input { min-height: 40px; }
-  .tiny { font-size: .8rem; }
+  .ghost, .sc input { min-height: 40px; }
   .tbl .b { font-size: .8rem; }
   .tbl td .ghost { min-width: 40px; min-height: 40px; }
   .tbl th:last-child, .tbl td:last-child { width: 88px; }
@@ -312,6 +330,7 @@
     .tbl th:last-child, .tbl td:last-child { width: 46px; }
   }
   @media (max-width: 340px) {
+    .klaar { padding-inline: 12px; } .klaar li { grid-template-columns: minmax(0, 1fr) 42px 50px; padding-inline: 8px; font-size: .88rem; } .klaar .kop { font-size: .78rem; }
     .seg.c4 button { font-size: .85rem; padding: 4px 2px; } .seg.suit button { font-size: 1.7rem; }
     .srow { flex-wrap: wrap; gap: 0 10px; }
     .tbl { font-size: .78rem; } .tbl th { font-size: .74rem; } .tbl .b { font-size: .75rem; }
@@ -354,7 +373,7 @@
 <div class="calc">
 <div>
   <section class="card">
-    <h2><span class="n">1</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>Bieden</h2>
+    <h2><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>Bieden</h2>
     <div class="sub-h">Wie biedt</div>
     <input type="hidden" id="bieder" value="">
     <div class="seg c2" id="biederSeg"></div>
@@ -384,7 +403,7 @@
     <p class="note">Opbieden gaat per 10, van 100 tot en met 250. Zitten voor 90 kan alleen als niemand 100 zei. De deler is dan de bieder.</p>
   </section>
   <section class="card">
-    <h2><span class="n">2</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-2-10-5 4-4-6-4 6-5-4z"/></svg>Troef</h2>
+    <h2><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l-2-10-5 4-4-6-4 6-5-4z"/></svg>Troef</h2>
     <input type="hidden" id="troef" value="">
     <div class="seg c4 suit">
       <button type="button" data-seg="troef" data-val="♠" aria-pressed="false">♠</button>
@@ -394,7 +413,7 @@
     </div>
   </section>
   <section class="card" id="partnerCard">
-    <h2><span class="n">3</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 20a5 5 0 0 1 6-4"/></svg>Maat</h2>
+    <h2><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 20a5 5 0 0 1 6-4"/></svg>Maat</h2>
     <div id="partnerWrap">
       <div class="sub-h">Gevraagde kleur</div>
       <input type="hidden" id="vraagKleur" value="">
@@ -423,17 +442,17 @@
 </div>
 <div>
   <section class="card">
-    <h2><span class="n">4</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2-4.5-4.4 6.2-.9z"/></svg>Roem</h2>
+    <h2><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2-4.5-4.4 6.2-.9z"/></svg>Roem</h2>
     <div class="row-actions" style="justify-content:flex-end;margin:0 0 4px"><button type="button" class="ghost" id="geenRoem">Geen roem</button></div>
     <div id="roemBlocks"></div>
     <p class="note">Roem van het biedende team telt mee om het bod te halen.</p>
   </section>
   <section class="card" id="uitslagCard">
-    <h2><span class="n">5</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Uitslag</h2>
+    <h2><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Uitslag</h2>
     <div id="uitslagWrap">
       <div class="sub-h">Heeft het bieders duo het bod gehaald?</div>
       <input type="hidden" id="uitslag" value="">
-      <div class="seg c3" id="uitslagSeg">
+      <div class="seg c3 uitkomst" id="uitslagSeg">
         <button type="button" data-seg="uitslag" data-val="alle" aria-pressed="false">Gewonnen<small>alle slagen gehaald</small></button>
         <button type="button" data-seg="uitslag" data-val="gewonnen" aria-pressed="false">Gewonnen<small>niet alle slagen</small></button>
         <button type="button" data-seg="uitslag" data-val="verloren" aria-pressed="false">Verloren<small>bod niet gehaald</small></button>
@@ -444,7 +463,7 @@
     <div id="pandurWrap" hidden>
       <div class="sub-h">Pandoer uitslag</div>
       <input type="hidden" id="pandurUitslag" value="gewonnen">
-      <div class="seg c2">
+      <div class="seg c2 uitkomst">
         <button type="button" data-seg="pandurUitslag" data-val="gewonnen" aria-pressed="true">Gewonnen</button>
         <button type="button" data-seg="pandurUitslag" data-val="verloren" aria-pressed="false">Verloren</button>
         <button type="button" data-seg="pandurUitslag" data-val="tafel" aria-pressed="false">Op tafel gewonnen</button>
@@ -468,20 +487,20 @@
 <div class="calc">
 <div>
   <section class="card board" aria-label="Ranglijst">
-    <h2><span class="n">1</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v5M8 20h8"/></svg>Ranglijst</h2>
+    <h2><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v5M8 20h8"/></svg>Ranglijst</h2>
     <ol id="ranglijst"></ol>
     <div class="lead-txt" id="lead">Nog geen rondes gespeeld</div>
   </section>
 </div>
 <div>
   <section class="card">
-    <h2><span class="n">2</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Gespeelde rondes</h2>
+    <h2><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Gespeelde rondes</h2>
     <div id="hist"></div>
   </section>
   <div id="stats"></div>
 </div>
 </div>
-<div style="text-align:right;margin-top:6px"><button type="button" class="ghost tiny" id="reset">Scores resetten</button></div>
+<div class="wissen"><button type="button" id="reset">Alle scores wissen</button><p class="note">Wist alle punten en gespeelde rondes. De namen en plekken blijven staan.</p></div>
 </div>
 <div class="paneel" id="p-regels" hidden>
 <h2>Regels</h2>
@@ -498,7 +517,16 @@
 </main>
 </div>
 
-<div class="toast" id="toast" role="status" hidden>Ronde opgeslagen</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog class="klaar" id="klaar" aria-labelledby="klaarKop">
+  <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="klaarKop"></span></h2>
+  <p id="klaarWint"></p>
+  <ul id="klaarStand"></ul>
+  <p id="klaarDeler"></p>
+  <button type="button" class="saveBtn" id="klaarStart" style="margin-top:0" autofocus></button>
+  <button type="button" class="naarStand" id="klaarNaarStand">Bekijk de stand</button>
+</dialog>
 
 <script>
 /* roemvelden genereren, vóór de herstel-script zodat de velden bestaan */
@@ -742,8 +770,8 @@ function buildStats() {
       return {waarde: rondes.length ? langst : null, eenheid: '×', sub: 'nu ' + nu + ' op rij'};
     })]
   ];
-  return delen.map(([titel, icoon, inhoud], k) =>
-    '<section class="card"><h2><span class="n">' + (k + 3) + '</span>' + SVG(icoon).replace('"ic"', '"ic ic-h"') + titel + '</h2>' + inhoud + '</section>').join('');
+  return delen.map(([titel, icoon, inhoud]) =>
+    '<section class="card"><h2>' + SVG(icoon).replace('"ic"', '"ic ic-h"') + titel + '</h2>' + inhoud + '</section>').join('');
 }
 
 function buildTable() {
@@ -798,11 +826,13 @@ function renderHeader() {
   });
   const top = Math.max(...state.totals);
   const leaders = [0, 1, 2, 3].filter(i => state.totals[i] === top);
+  const punten = top + (Math.abs(top) === 1 ? ' punt' : ' punten');
   el('lead').textContent = !state.hist.length ? 'Nog geen rondes gespeeld'
-    : leaders.length > 1 ? 'Gelijkstand op ' + top
-    : nm(leaders[0]) + ' leidt met ' + top;
+    : leaders.length === 4 ? 'Iedereen staat gelijk'
+    : leaders.length === 3 ? 'Drie spelers aan kop met ' + punten
+    : 'Aan kop: ' + names(leaders) + ', ' + punten;
   el('ranglijst').innerHTML = board.innerHTML;
-  el('kopstand').textContent = el('lead').textContent + '. ' + nm(state.deler) + ' deelt ronde ' + (state.hist.length + 1) + '.';
+  el('kopstand').innerHTML = '<b>Ronde ' + (state.hist.length + 1) + ': ' + esc(nm(state.deler)) + ' deelt</b>' + esc(el('lead').textContent);
   el('stats').innerHTML = buildStats();
   const ul = el('hist');
   ul.innerHTML = '';
@@ -856,6 +886,21 @@ function naar(tab) {
   setTimeout(() => el('p-' + tab).scrollIntoView(), 0);
 }
 
+/* melding tussen de opgeslagen ronde en de volgende */
+function toonKlaar(entry) {
+  const n = state.hist.length;
+  el('klaarKop').textContent = 'Ronde ' + n + ' opgeslagen';
+  el('klaarWint').textContent = entry.label.split(' · ')[0] + ' deze ronde.';
+  el('klaarStand').innerHTML = '<li class="kop"><span>Speler</span><span>Ronde</span><span>Totaal</span></li>' +
+    state.volgorde.slice().sort((a, b) => state.totals[b] - state.totals[a]).map(i => {
+      const p = entry.pts[i];
+      return '<li><span>' + esc(nm(i)) + '</span><span class="' + (p > 0 ? 'plus' : 'min') + '">' + (p > 0 ? '+' : '') + p + '</span><b>' + state.totals[i] + '</b></li>';
+    }).join('');
+  el('klaarDeler').textContent = 'Hierna deelt ' + nm(state.deler) + '.';
+  el('klaarStart').textContent = 'Start ronde ' + (n + 1);
+  el('klaar').showModal();
+}
+
 function saveRonde() {
   const r = compute();
   if (!r.waarsch.length || r.waarsch.every(w => w.startsWith('Zitten'))) {
@@ -864,7 +909,8 @@ function saveRonde() {
     if (pl.length) parts.push(pl.join(', '));
     const bodTxt = r.bod === 'zit' ? 'Deler zit (90)' : r.bod === 'pandur' ? 'Pandoer' : r.bod;
     const entry = {label: parts.join(' · '), info: nm(r.bi) + ' · ' + bodTxt, pts: r.pts.slice(), duo: r.duoB.slice(), win: r.winners.includes(r.duoB[0]), deler: state.deler, inputs: snapshotRonde()};
-    if (editIdx !== null) {
+    const bewerkt = editIdx;
+    if (bewerkt !== null) {
       entry.deler = state.hist[editIdx].deler;
       state.hist[editIdx] = entry;
       editIdx = null;
@@ -874,10 +920,12 @@ function saveRonde() {
       r.pts.forEach((p, i) => { state.totals[i] += p; });
       state.deler = state.volgorde[(state.volgorde.indexOf(state.deler) + 1) % 4];
     }
-    el('toast').hidden = false;
-    setTimeout(() => { el('toast').hidden = true; }, 2200);
     persist();
     resetRonde();
+    if (bewerkt === null) { toonKlaar(entry); return; }
+    el('toast').textContent = 'Ronde ' + (bewerkt + 1) + ' aangepast';
+    el('toast').hidden = false;
+    setTimeout(() => { el('toast').hidden = true; }, 2200);
     naar('stand');
   } else {
     el('waarsch').textContent = 'Vul eerst de ronde in: ' + r.waarsch.join(' ');
@@ -934,14 +982,19 @@ el('plekSeg').addEventListener('click', e => {
 });
 
 el('save').addEventListener('click', () => saveRonde());
+el('klaarStart').addEventListener('click', () => el('klaar').close());
+el('klaarNaarStand').addEventListener('click', () => { el('klaar').close(); naar('stand'); });
+/* ook na Escape: de nieuwe ronde begint bovenaan */
+el('klaar').addEventListener('close', () => el('p-spelen').scrollIntoView());
 
 
 
 el('reset').addEventListener('click', () => {
   if (!armed) {
     armed = true;
-    el('reset').textContent = 'Tik nogmaals om te resetten';
-    setTimeout(() => { armed = false; el('reset').textContent = 'Scores resetten'; }, 3000);
+    el('reset').textContent = 'Zeker weten? Tik nogmaals';
+    el('reset').classList.add('zeker');
+    setTimeout(() => { armed = false; el('reset').textContent = 'Alle scores wissen'; el('reset').classList.remove('zeker'); }, 4000);
     return;
   }
   armed = false;
@@ -950,7 +1003,8 @@ el('reset').addEventListener('click', () => {
   editIdx = null;
   state.deler = state.volgorde[0];
   persist();
-  el('reset').textContent = 'Scores resetten';
+  el('reset').textContent = 'Alle scores wissen';
+  el('reset').classList.remove('zeker');
   resetRonde();
 });
 

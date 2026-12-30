@@ -10,8 +10,8 @@ Scorebord, uitleg en spelregels voor het kaartspel Bieden, in één webpagina.
 
 | Kaart | Inhoud |
 | --- | --- |
-| ♠️ **Spelen** | Vul per ronde het bod, de troef, de maat en de roem in en kies of het bod gehaald is. De pagina rekent de punten uit. |
-| ♥️ **Stand** | De ranglijst, alle gespeelde rondes en de statistieken. Opent vanzelf na het opslaan van een ronde. |
+| ♠️ **Spelen** | Vul per ronde het bod, de troef, de maat en de roem in en kies of het bod gehaald is. De pagina rekent de punten uit en laat na elke ronde de nieuwe stand zien. |
+| ♥️ **Stand** | De ranglijst, alle gespeelde rondes en de statistieken. |
 | ♣️ **Regels** | Een ronde in zes stappen, en daarna alle regels van maat vragen tot pandoer. |
 | ♦️ **Punten** | De rangorde, de puntwaarden, de roem en uitgewerkte voorbeelden. |
 
