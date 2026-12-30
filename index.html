@@ -13,7 +13,7 @@
     --green: #1c1a2e; --green-2: #1c1a2e; --green-soft: #fff1c4; --gold: #ffca2c;
     --red: #dc2438; --chip: #f4f3f7; --radius: 16px; --shadow: 0 8px 24px rgba(28,26,46,.2);
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; } /* geen zoom bij dubbeltikken */
   [hidden] { display: none !important; }
 
   /* kaarten */
@@ -192,7 +192,8 @@
   .tbl { table-layout: fixed; }
   .tbl th, .tbl td { padding: 9px 3px; }
   .tbl th:first-child, .tbl td:first-child { width: 38px; }
-  .tbl th:nth-child(2), .tbl td:nth-child(2) { width: 104px; }
+  .tbl th:nth-child(2), .tbl td:nth-child(2) { width: auto; }
+  .tbl th:nth-child(3), .tbl td:nth-child(3) { width: 90px; }
   .tbl th { line-height: 1.2; word-break: break-word; }
   .tbl tbody tr:last-child td { border-bottom: 0; }
   .tbl .b { font-size: .72rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
@@ -280,6 +281,41 @@
     .rblock .stepper { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; } .rblock .sc { justify-content: space-between; }
     .chips { grid-template-columns: repeat(5, minmax(0, 1fr)); } .chip { justify-content: space-between; }
   }
+  /* raakvlakken van minstens 40px en leesbare kleine tekst */
+  .ghost, .tiny, .sc input { min-height: 40px; }
+  .tiny { font-size: .8rem; }
+  .tbl .b { font-size: .8rem; }
+  .tbl td .ghost { min-width: 40px; min-height: 40px; }
+  .tbl th:last-child, .tbl td:last-child { width: 88px; }
+  .board li { grid-template-columns: 34px minmax(0, 1fr) auto; overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    /* smalle telefoons */
+    .paneel { padding: 18px 14px; border-radius: 24px; }
+    .hand { gap: 6px; }
+    .hand a { padding: 12px 7px; border-radius: 18px; }
+    .naam { font-size: clamp(.84rem, 4.4vw, 1.02rem); }
+    .names { gap: 8px; }
+    #plekSeg button, #biederSeg button, #partnerSeg button { font-size: .88rem; padding: 4px; }
+    #plekSeg small { margin-right: 4px; }
+    .tbl th { font-size: .82rem; }
+    .names input { padding: 10px; }
+    .bodwrap { grid-template-columns: 58px minmax(0, 1fr) 58px; gap: 8px; }
+    .bodwrap button { font-size: 1.15rem; }
+    .tbl th:first-child, .tbl td:first-child { width: 34px; }
+    .tbl th:nth-child(3), .tbl td:nth-child(3) { width: 76px; }
+    .tbl th:last-child, .tbl td:last-child { width: 46px; }
+  }
+  @media (max-width: 340px) {
+    .seg.c4 button { font-size: .85rem; padding: 4px 2px; } .seg.suit button { font-size: 1.7rem; }
+    .srow { flex-wrap: wrap; gap: 0 10px; }
+    .tbl { font-size: .78rem; } .tbl th { font-size: .74rem; } .tbl .b { font-size: .75rem; }
+    .tbl th, .tbl td { padding: 9px 1px; }
+    .tbl th:first-child, .tbl td:first-child { width: 30px; }
+    .tbl th:nth-child(3), .tbl td:nth-child(3) { width: 64px; }
+    .tbl td:nth-child(3) { font-size: .74rem; }
+    .tbl th:last-child, .tbl td:last-child { width: 42px; }
+  }
+  @media (max-width: 300px) { .names, #plekSeg { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
