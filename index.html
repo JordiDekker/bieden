@@ -585,7 +585,8 @@ function roemOf(p) {
 function duoOf() {
   const bi = parseInt(el('bieder').value, 10);
   const pv = el('partner').value;
-  const pa = (pv === '' || pv === 'alleen') ? null : parseInt(pv, 10);
+  /* bij pandoer speelt de bieder alleen, ook als er al een maat gekozen was */
+  const pa = (pv === '' || pv === 'alleen' || el('bod').value === 'pandur') ? null : parseInt(pv, 10);
   const duoB = Number.isNaN(bi) ? [] : (pa === null ? [bi] : [bi, pa]);
   const duoO = [0, 1, 2, 3].filter(i => !duoB.includes(i));
   return {bi, pa, duoB, duoO};
