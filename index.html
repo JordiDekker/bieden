@@ -78,6 +78,7 @@
    
   }
   .seg button:disabled { opacity: .35; cursor: not-allowed; }
+  #uitslagSeg button { min-height: 64px; } #uitslagSeg small { display: block; font-size: .8rem; font-weight: 500; }
   .suit button { font-size: 1.7rem; min-height: 60px; }
   .suit button.red { color: var(--red); }
   .suit button[aria-pressed="true"].red { color: #fff; background: var(--red); }
@@ -109,9 +110,6 @@
   .roemQuick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .ghost2 { border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: inherit; font-size: .85rem; font-weight: 600; padding: 8px 12px; border-radius: 999px; cursor: pointer; min-height: 40px; }
   .ghost2:active { transform: scale(.97); }
-  .kaartBig { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-  .kaartBig input { flex: 1; min-width: 0; min-height: 64px; font: inherit; font-size: 2.2rem; font-weight: 800; text-align: center; background: var(--chip); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; font-variant-numeric: tabular-nums; }
-  .kaartBig span { color: var(--muted); font-weight: 600; font-size: .9rem; white-space: nowrap; }
   .uitslagBox { margin-top: 14px; padding: 14px; border-radius: 18px; background: var(--green-soft); }
   .uitslagKop { font-size: 1.15rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
   .uitslagPunten { font-size: .92rem; font-weight: 600; margin-top: 6px; color: var(--muted); }
@@ -265,7 +263,7 @@
   .names input, #plekSeg button:not([aria-pressed="true"]) { background: #fff; }
   #plekSeg small { margin-right: 6px; opacity: .65; }
   .calc .card h2 { font-size: 1.2rem; font-weight: 700; } .card h2 .n { border-radius: 50%; }
-  .seg button, .bodwrap button, .chip, .kaartBig input, .names input { border-color: transparent; border-radius: 16px; }
+  .seg button, .bodwrap button, .chip, .names input { border-color: transparent; border-radius: 16px; }
   .bodval, .stepper, .uitslagBox, .board li, .srow { border-radius: 16px; }
   .sub-h, .colH, .tbl th, .stats h3 { text-transform: none; letter-spacing: 0; font-size: .92rem; }
   .uitslagPunten.ok { color: var(--ink); }
@@ -295,6 +293,7 @@
     .hand a { padding: 12px 7px; border-radius: 18px; }
     .naam { font-size: clamp(.84rem, 4.4vw, 1.02rem); }
     .names { gap: 8px; }
+    #uitslagSeg { grid-template-columns: minmax(0, 1fr); } #uitslagSeg button { min-height: 56px; }
     #plekSeg button, #biederSeg button, #partnerSeg button { font-size: .88rem; padding: 4px; }
     #plekSeg small { margin-right: 4px; }
     .tbl th { font-size: .82rem; }
@@ -424,13 +423,16 @@
   </section>
   <section class="card" id="uitslagCard">
     <h2><span class="n">5</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Uitslag</h2>
-    <div class="sub-h" id="kaartLabel">Kaartpunten tegenstanders</div>
-    <div class="kaartBig" id="kaartBox"><input type="number" id="kaartNum" inputmode="numeric" min="0" max="141" value="0" placeholder="–" aria-label="Kaartpunten tegenstanders"><span>van 141</span></div>
-    <input type="hidden" id="kaart" value="0">
-    <p class="note" id="drempelTxt"></p>
-
-    
-    <label class="switch" id="alleLbl">Alle slagen gehaald <input type="checkbox" id="alle"></label>
+    <div id="uitslagWrap">
+      <div class="sub-h">Heeft het bieders duo het bod gehaald?</div>
+      <input type="hidden" id="uitslag" value="">
+      <div class="seg c3" id="uitslagSeg">
+        <button type="button" data-seg="uitslag" data-val="alle" aria-pressed="false">Gewonnen<small>alle slagen gehaald</small></button>
+        <button type="button" data-seg="uitslag" data-val="gewonnen" aria-pressed="false">Gewonnen<small>niet alle slagen</small></button>
+        <button type="button" data-seg="uitslag" data-val="verloren" aria-pressed="false">Verloren<small>bod niet gehaald</small></button>
+      </div>
+      <p class="note" id="drempelTxt"></p>
+    </div>
 
     <div id="pandurWrap" hidden>
       <div class="sub-h">Pandoer uitslag</div>
@@ -506,7 +508,6 @@ const el = id => document.getElementById(id);
 const num = id => Math.max(0, parseInt(el(id).value, 10) || 0);
 let armed = false;
 let editIdx = null;
-let lastKO = null;
 let plekKeuze = null;
 let state = {names: ['Speler 1', 'Speler 2', 'Speler 3', 'Speler 4'], deler: 0, totals: [0, 0, 0, 0], hist: []};
 try {
@@ -549,11 +550,8 @@ function compute() {
   const {bi, pa, duoB, duoO} = duoOf();
   let bod = el('bod').value;
   const niemand = el('niemand100').checked;
-  const kO = num('kaart');
-  const kB = 141 - kO;
   const roemB = roemOf('sp');
-  const teamB = kB + roemB;
-  const alle = el('alle').checked;
+  const alle = el('uitslag').value === 'alle';
   const pts = [0, 0, 0, 0];
   const waarsch = [];
   let bodZit = bod === 'zit';
@@ -562,7 +560,7 @@ function compute() {
   if (el('troef').value === '') waarsch.push('Kies de troef.');
   if (bod !== 'pandur' && pa === null && el('partner').value === '') waarsch.push('Kies je maat (de gevraagde kaart).');
   if (bod !== 'pandur' && pa !== null && el('vraagKleur').value === '') waarsch.push('Kies de gevraagde kleur.');
-  if (bod !== 'pandur' && el('kaart').value === '') waarsch.push('Vul de kaartpunten van de tegenstanders in.');
+  if (bod !== 'pandur' && el('uitslag').value === '') waarsch.push('Kies of het bod gehaald is.');
   if (el('vraagKleur').value !== '' && el('vraagKleur').value === el('troef').value) waarsch.push('Troef kan niet gevraagd worden.');
 
   const award = (list, amount) => list.forEach(i => { pts[i] += amount; });
@@ -577,7 +575,7 @@ function compute() {
     made = winners === duoB;
   } else {
     const thr = bodZit ? 90 : parseInt(bod, 10);
-    made = teamB >= thr;
+    made = el('uitslag').value !== 'verloren';
     if (bodZit) {
       winners = made ? duoB : duoO;
       if (made) {
@@ -598,7 +596,7 @@ function compute() {
       uitleg = 'Bod ' + thr + ' niet gehaald: tegenstanders krijgen ' + winPts(thr) + ' punten, het biedende duo verliest hetzelfde.';
     }
   }
-  return {bi, pa, duoB, duoO, bod, bodZit, kB, kO, roemB, teamB, alle, winners, pts, made, uitleg, waarsch};
+  return {bi, pa, duoB, duoO, bod, bodZit, roemB, winners, pts, made, uitleg, waarsch};
 }
 
 const names = list => list.map(nm).join(' en ');
@@ -655,14 +653,6 @@ function syncSegs() {
 function calc() {
   buildSegs();
   syncSegs();
-  const kaart = el('kaart'), kaartNum = el('kaartNum');
-  if (document.activeElement === kaartNum) kaart.value = kaartNum.value === '' ? '' : Math.min(141, num('kaartNum'));
-  else kaartNum.value = kaart.value;
-  const nul = kaart.value !== '' && num('kaart') === 0;
-  if (kaart.value !== lastKO) { lastKO = kaart.value; el('alle').checked = nul; }
-  el('alle').disabled = !nul;
-  if (!nul) el('alle').checked = false;
-
   const r = compute();
   const thrO = r.bodZit ? 90 : parseInt(r.bod, 10);
   el('drempelTxt').textContent = Number.isNaN(thrO) ? '' : drempel(142 - thrO + r.roemB);
@@ -687,7 +677,7 @@ function calc() {
     el('ptsTxt').style.whiteSpace = '';
   }
   const pandNow = el('bod').value === 'pandur';
-  ['kaartLabel', 'kaartBox', 'drempelTxt', 'alleLbl'].forEach(i => { el(i).hidden = pandNow; });
+  el('uitslagWrap').hidden = pandNow;
   const missing = [0, 1, 2, 3].filter(i => { const v = (state.names[i] || '').trim(); return v === '' || v === 'Speler ' + (i + 1); }).length;
   document.querySelector('#namenCard summary').textContent = 'Namen en plekken' + (missing ? ' (' + missing + ' nog niet ingevuld)' : '');
   renderHeader();
@@ -782,15 +772,14 @@ function renderHeader() {
 function snapshotRonde() {
   const roem = {};
   document.querySelectorAll('#roemBlocks input').forEach(i => { roem[i.id] = i.type === 'checkbox' ? i.checked : i.value; });
-  return {bieder: el('bieder').value, bod: el('bod').value, troef: el('troef').value, vraagKleur: el('vraagKleur').value, vraagRang: el('vraagRang').value, partner: el('partner').value, pandurUitslag: el('pandurUitslag').value, niemand100: el('niemand100').checked, alle: el('alle').checked, kaart: el('kaart').value, roem};
+  return {bieder: el('bieder').value, bod: el('bod').value, troef: el('troef').value, vraagKleur: el('vraagKleur').value, vraagRang: el('vraagRang').value, partner: el('partner').value, pandurUitslag: el('pandurUitslag').value, niemand100: el('niemand100').checked, uitslag: el('uitslag').value, roem};
 }
 
-function loadRonde(s) {
-  ['bieder', 'bod', 'troef', 'vraagKleur', 'vraagRang', 'partner', 'pandurUitslag', 'kaart'].forEach(k => { el(k).value = s[k]; });
-  el('kaartNum').value = s.kaart;
+function loadRonde({inputs: s, win}) {
+  ['bieder', 'bod', 'troef', 'vraagKleur', 'vraagRang', 'partner', 'pandurUitslag'].forEach(k => { el(k).value = s[k]; });
+  /* oude rondes hebben kaartpunten in plaats van een gekozen uitslag */
+  el('uitslag').value = s.uitslag ?? (s.bod === 'pandur' ? '' : !win ? 'verloren' : s.alle ? 'alle' : 'gewonnen');
   el('niemand100').checked = !!s.niemand100;
-  el('alle').checked = !!s.alle;
-  lastKO = el('kaart').value;
   Object.keys(s.roem || {}).forEach(id => {
     const inp = el(id);
     if (!inp) return;
@@ -813,9 +802,7 @@ function resetRonde() {
   el('partner').value = '';
   el('pandurUitslag').value = 'gewonnen';
   el('niemand100').checked = false;
-  el('alle').checked = false;
-  lastKO = null;
-  el('kaart').value = el('kaartNum').value = '0';
+  el('uitslag').value = '';
   document.querySelectorAll('#roemBlocks input').forEach(i => {
     if (i.type === 'checkbox') i.checked = false; else i.value = 0;
   });
@@ -929,17 +916,13 @@ el('reset').addEventListener('click', () => {
 document.querySelectorAll('input,select').forEach(e => {
   if (e.id && /^(n[0-3]|bodNum)$/.test(e.id)) return;
   e.addEventListener('input', calc);
-  /* bij kaartNum valt change samen met de klik op een andere knop; opnieuw opbouwen zou die klik laten vervallen */
-  if (e.id !== 'kaartNum') e.addEventListener('change', calc);
+  e.addEventListener('change', calc);
 });
 el('bodNum').addEventListener('change', () => {
   const raw = parseInt(el('bodNum').value, 10);
   if (!Number.isNaN(raw)) el('bod').value = String(Math.min(250, Math.max(100, Math.round(raw / 10) * 10)));
   calc();
 });
-/* selecteer de 0, zodat typen die vervangt */
-el('kaartNum').addEventListener('focus', () => el('kaartNum').select());
-el('kaartNum').addEventListener('blur', () => { el('kaartNum').value = el('kaart').value; });
 el('geenRoem').addEventListener('click', () => {
   document.querySelectorAll('#roemBlocks input').forEach(i => { if (i.type === 'checkbox') i.checked = false; else i.value = 0; });
   calc();
@@ -950,7 +933,7 @@ document.addEventListener('click', e => {
   const h = state.hist[Number(ed.dataset.editround)];
   if (!h || !h.inputs) return;
   editIdx = Number(ed.dataset.editround);
-  loadRonde(h.inputs);
+  loadRonde(h);
   el('cancelEdit').hidden = false;
   calc();
   naar('spelen');
