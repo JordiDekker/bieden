@@ -389,8 +389,8 @@
   <section class="card" id="uitslagCard">
     <h2><span class="n">5</span><svg class="ic ic-h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Uitslag</h2>
     <div class="sub-h" id="kaartLabel">Kaartpunten tegenstanders</div>
-    <div class="kaartBig" id="kaartBox"><input type="number" id="kaartNum" inputmode="numeric" min="0" max="141" value="" placeholder="–" aria-label="Kaartpunten tegenstanders"><span>van 141</span></div>
-    <input type="hidden" id="kaart" value="">
+    <div class="kaartBig" id="kaartBox"><input type="number" id="kaartNum" inputmode="numeric" min="0" max="141" value="0" placeholder="–" aria-label="Kaartpunten tegenstanders"><span>van 141</span></div>
+    <input type="hidden" id="kaart" value="0">
     <p class="note" id="drempelTxt"></p>
 
     
@@ -751,6 +751,7 @@ function snapshotRonde() {
 
 function loadRonde(s) {
   ['bieder', 'bod', 'troef', 'vraagKleur', 'vraagRang', 'partner', 'pandurUitslag', 'kaart'].forEach(k => { el(k).value = s[k]; });
+  el('kaartNum').value = s.kaart;
   el('niemand100').checked = !!s.niemand100;
   el('alle').checked = !!s.alle;
   lastKO = el('kaart').value;
@@ -778,7 +779,7 @@ function resetRonde() {
   el('niemand100').checked = false;
   el('alle').checked = false;
   lastKO = null;
-  el('kaart').value = '';
+  el('kaart').value = el('kaartNum').value = '0';
   document.querySelectorAll('#roemBlocks input').forEach(i => {
     if (i.type === 'checkbox') i.checked = false; else i.value = 0;
   });
@@ -900,6 +901,8 @@ el('bodNum').addEventListener('change', () => {
   if (!Number.isNaN(raw)) el('bod').value = String(Math.min(250, Math.max(100, Math.round(raw / 10) * 10)));
   calc();
 });
+/* selecteer de 0, zodat typen die vervangt */
+el('kaartNum').addEventListener('focus', () => el('kaartNum').select());
 el('kaartNum').addEventListener('blur', () => { el('kaartNum').value = el('kaart').value; });
 el('geenRoem').addEventListener('click', () => {
   document.querySelectorAll('#roemBlocks input').forEach(i => { if (i.type === 'checkbox') i.checked = false; else i.value = 0; });
