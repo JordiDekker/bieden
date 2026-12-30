@@ -735,7 +735,12 @@ function buildStats() {
     ['Gemiddeld bod', '<path d="M5 20v-6M12 20V5M19 20v-9"/>', tegels(i => {
       const b = rondes.filter(x => x.duo[0] === i).map(bodVan).filter(v => v !== null);
       return {waarde: b.length ? Math.round(b.reduce((s, v) => s + v, 0) / b.length) : null, sub: b.length + (b.length === 1 ? ' bod' : ' boden')};
-    }) + '<p class="note">Zitten telt als 90. Pandoer telt niet mee.</p>']
+    }) + '<p class="note">Zitten telt als 90. Pandoer telt niet mee.</p>'],
+    ['Langste winstreeks', '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 0 2 1 3 2 3 1.5-2 .5-6 1.5-9z"/>', tegels(i => {
+      let nu = 0, langst = 0;
+      rondes.forEach(x => { nu = x.duo.includes(i) === x.win ? nu + 1 : 0; langst = Math.max(langst, nu); });
+      return {waarde: rondes.length ? langst : null, eenheid: '×', sub: 'nu ' + nu + ' op rij'};
+    })]
   ];
   return delen.map(([titel, icoon, inhoud], k) =>
     '<section class="card"><h2><span class="n">' + (k + 3) + '</span>' + SVG(icoon).replace('"ic"', '"ic ic-h"') + titel + '</h2>' + inhoud + '</section>').join('');

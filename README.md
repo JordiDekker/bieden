@@ -20,7 +20,7 @@ Het scorebord heeft ook:
 - een ranglijst en een overzicht van alle gespeelde rondes
 - rondes achteraf bewerken of verwijderen
 - spelers van plek laten wisselen, met behoud van ieders punten
-- statistieken per speler: winstpercentage als bieder, maat en tegenstander, hoe vaak iemand biedt en het gemiddelde bod
+- statistieken per speler: winstpercentage als bieder, maat en tegenstander, hoe vaak iemand biedt, het gemiddelde bod en de langste winstreeks
 - hoe vaak elk duo samen speelde en won
 
 ## Het spel in het kort
