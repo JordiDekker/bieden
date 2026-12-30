@@ -261,7 +261,8 @@
   .calc > div { min-width: 0; }
   .calc .card { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 20px 0 24px; }
   .namenSec { background: var(--chip); border: 0; box-shadow: none; margin-bottom: 20px; }
-  .names input { background: #fff; }
+  .names input, #plekSeg button:not([aria-pressed="true"]) { background: #fff; }
+  #plekSeg small { margin-right: 6px; opacity: .65; }
   .calc .card h2 { font-size: 1.2rem; font-weight: 700; } .card h2 .n { border-radius: 50%; }
   .seg button, .bodwrap button, .chip, .kaartBig input, .names input { border-color: transparent; border-radius: 16px; }
   .bodval, .stepper, .uitslagBox, .board li, .srow { border-radius: 16px; }
@@ -295,7 +296,7 @@
       <button type="button" class="ghost" id="cancelEdit" hidden>Bewerken annuleren</button>
 </div>
     <details id="namenCard">
-      <summary>Namen van de vier spelers</summary>
+      <summary>Namen en plekken</summary>
       <div class="names">
         <input type="text" id="n0" maxlength="10" autocomplete="off" placeholder="Speler 1" aria-label="Naam speler 1">
         <input type="text" id="n1" maxlength="10" autocomplete="off" placeholder="Speler 2" aria-label="Naam speler 2">
@@ -303,6 +304,9 @@
         <input type="text" id="n3" maxlength="10" autocomplete="off" placeholder="Speler 4" aria-label="Naam speler 4">
       </div>
       <p class="note">De namen blijven bewaard tot je ze wijzigt. Duo's wisselen per ronde.</p>
+      <div class="sub-h" id="plekTitel">Van plek wisselen</div>
+      <div class="seg c2" id="plekSeg" role="group" aria-labelledby="plekTitel"></div>
+      <p class="note" id="plekTxt" aria-live="polite"></p>
     </details>
   </section>
 <div class="calc">
@@ -467,11 +471,14 @@ const num = id => Math.max(0, parseInt(el(id).value, 10) || 0);
 let armed = false;
 let editIdx = null;
 let lastKO = null;
+let plekKeuze = null;
 let state = {names: ['Speler 1', 'Speler 2', 'Speler 3', 'Speler 4'], deler: 0, totals: [0, 0, 0, 0], hist: []};
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s && Array.isArray(s.names) && s.names.length === 4) state = s;
 } catch (e) {}
+/* volgorde: spelersnummers met de klok mee. Punten en rondes horen bij het spelersnummer, niet bij de plek. */
+if (!Array.isArray(state.volgorde) || state.volgorde.slice().sort().join() !== '0,1,2,3') state.volgorde = [0, 1, 2, 3];
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 const nm = i => (state.names[i] || '').trim() || ('Speler ' + (i + 1));
 const esc = s => String(s).replace(/</g, '&lt;');
@@ -570,9 +577,9 @@ function buildSegs() {
   const zit = el('bod').value === 'zit';
   if (zit) el('bieder').value = String(editIdx === null ? state.deler : state.hist[editIdx].deler ?? state.deler);
   const {bi} = duoOf();
-  el('biederSeg').innerHTML = [0, 1, 2, 3].map(i =>
+  el('biederSeg').innerHTML = state.volgorde.map(i =>
     `<button type="button" data-seg="bieder" data-val="${i}" aria-pressed="false"${zit && i !== bi ? ' disabled' : ''}>${esc(nm(i))}</button>`).join('');
-  const opts = [0, 1, 2, 3].filter(i => i !== bi);
+  const opts = state.volgorde.filter(i => i !== bi);
   el('partnerSeg').innerHTML = opts.map(i =>
     `<button type="button" data-seg="partner" data-val="${i}" aria-pressed="false">${esc(nm(i))}</button>`).join('')
     ;
@@ -646,7 +653,7 @@ function calc() {
   const pandNow = el('bod').value === 'pandur';
   ['kaartLabel', 'kaartBox', 'drempelTxt', 'alleLbl'].forEach(i => { el(i).hidden = pandNow; });
   const missing = [0, 1, 2, 3].filter(i => { const v = (state.names[i] || '').trim(); return v === '' || v === 'Speler ' + (i + 1); }).length;
-  document.querySelector('#namenCard summary').textContent = 'Namen van de vier spelers' + (missing ? ' (' + missing + ' nog niet ingevuld)' : '');
+  document.querySelector('#namenCard summary').textContent = 'Namen en plekken' + (missing ? ' (' + missing + ' nog niet ingevuld)' : '');
   renderHeader();
 }
 
@@ -688,7 +695,21 @@ function buildTable() {
   return '<div class="tbl-wrap"><table class="tbl"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
 }
 
+function renderPlekken() {
+  el('plekSeg').innerHTML = state.volgorde.map((i, plek) =>
+    `<button type="button" data-plek="${plek}" aria-pressed="${plek === plekKeuze}"><small>${plek + 1}</small>${esc(nm(i))}</button>`).join('');
+  el('plekTxt').textContent = plekKeuze === null
+    ? 'De plekken gaan met de klok mee. Tik op twee spelers om ze te wisselen. Iedereen houdt zijn eigen punten.'
+    : 'Tik op de speler die met ' + nm(state.volgorde[plekKeuze]) + ' van plek wisselt.';
+}
+
+/* naamvelden in tafelvolgorde; alleen bij laden en wisselen, anders verliest een veld de focus tijdens het typen */
+function sorteerNamen() {
+  state.volgorde.forEach(i => document.querySelector('.names').appendChild(el('n' + i)));
+}
+
 function renderHeader() {
+  renderPlekken();
   el('delerTxt').innerHTML = 'Deler: <strong>' + esc(nm(editIdx === null ? state.deler : state.hist[editIdx].deler ?? state.deler)) + '</strong>';
   el('n0').value = state.names[0] || ''; el('n1').value = state.names[1] || '';
   el('n2').value = state.names[2] || ''; el('n3').value = state.names[3] || '';
@@ -786,7 +807,7 @@ function saveRonde() {
     } else {
       state.hist.push(entry);
       r.pts.forEach((p, i) => { state.totals[i] += p; });
-      state.deler = (state.deler + 1) % 4;
+      state.deler = state.volgorde[(state.volgorde.indexOf(state.deler) + 1) % 4];
     }
     el('toast').hidden = false;
     setTimeout(() => { el('toast').hidden = true; }, 2200);
@@ -832,6 +853,21 @@ document.addEventListener('click', e => {
   calc();
 }));
 
+el('plekSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-plek]');
+  if (!b) return;
+  const plek = Number(b.dataset.plek), v = state.volgorde;
+  if (plekKeuze === null) plekKeuze = plek;
+  else {
+    [v[plekKeuze], v[plek]] = [v[plek], v[plekKeuze]];
+    plekKeuze = null;
+    persist();
+    sorteerNamen();
+  }
+  calc();
+  el('plekSeg').children[plek].focus();
+});
+
 el('save').addEventListener('click', () => saveRonde());
 
 
@@ -847,7 +883,7 @@ el('reset').addEventListener('click', () => {
   state.totals = [0, 0, 0, 0];
   state.hist = [];
   editIdx = null;
-  state.deler = 0;
+  state.deler = state.volgorde[0];
   persist();
   el('reset').textContent = 'Scores resetten';
   resetRonde();
@@ -898,6 +934,7 @@ document.addEventListener('click', e => {
   persist();
   calc();
 });
+sorteerNamen();
 calc();
 </script>
 
