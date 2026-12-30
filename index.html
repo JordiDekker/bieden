@@ -226,7 +226,13 @@
   .klaar li b { font-size: 1.2rem; }
   .klaar .kop { padding-block: 0; background: none; font-size: .85rem; color: var(--muted); }
   .klaar .plus { color: var(--win); } .klaar .min { color: var(--red); }
-  .klaar .naarStand { display: block; width: 100%; min-height: 48px; margin-top: 6px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .klaar .knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+  .klaar .knoppen button { flex: 1 0 auto; width: auto; min-height: 54px; margin: 0; padding: 8px 14px; }
+  .klaar .naarStand { border: 0; border-radius: 16px; background: var(--chip); color: var(--ink); font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+  .klaar .knoppen .saveBtn { flex-grow: 3; position: relative; overflow: hidden; }
+  /* balkje dat laat zien wanneer de volgende ronde vanzelf start */
+  .klaar.telt .saveBtn::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: var(--gold); transform-origin: left; animation: aftellen 3s linear both; }
+  @keyframes aftellen { from { transform: scaleX(0); } }
   .toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: var(--green); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; box-shadow: var(--shadow); z-index: 20; }
 
   /* pagina */
@@ -524,8 +530,10 @@
   <p id="klaarWint"></p>
   <ul id="klaarStand"></ul>
   <p id="klaarDeler"></p>
-  <button type="button" class="saveBtn" id="klaarStart" style="margin-top:0" autofocus></button>
-  <button type="button" class="naarStand" id="klaarNaarStand">Bekijk de stand</button>
+  <div class="knoppen">
+    <button type="button" class="naarStand" id="klaarNaarStand">Stand</button>
+    <button type="button" class="saveBtn" id="klaarStart" autofocus></button>
+  </div>
 </dialog>
 
 <script>
@@ -545,6 +553,7 @@ const num = id => Math.max(0, parseInt(el(id).value, 10) || 0);
 let armed = false;
 let editIdx = null;
 let plekKeuze = null;
+let klaarTimer = null;
 let state = {names: ['Speler 1', 'Speler 2', 'Speler 3', 'Speler 4'], deler: 0, totals: [0, 0, 0, 0], hist: []};
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
@@ -899,6 +908,8 @@ function toonKlaar(entry) {
   el('klaarDeler').textContent = 'Hierna deelt ' + nm(state.deler) + '.';
   el('klaarStart').textContent = 'Start ronde ' + (n + 1);
   el('klaar').showModal();
+  el('klaar').classList.add('telt');
+  klaarTimer = setTimeout(() => el('klaar').close(), 3000);
 }
 
 function saveRonde() {
@@ -984,8 +995,14 @@ el('plekSeg').addEventListener('click', e => {
 el('save').addEventListener('click', () => saveRonde());
 el('klaarStart').addEventListener('click', () => el('klaar').close());
 el('klaarNaarStand').addEventListener('click', () => { el('klaar').close(); naar('stand'); });
-/* ook na Escape: de nieuwe ronde begint bovenaan */
-el('klaar').addEventListener('close', () => el('p-spelen').scrollIntoView());
+function stopAftellen() {
+  clearTimeout(klaarTimer);
+  el('klaar').classList.remove('telt');
+}
+/* tik op de melding om hem rustig te lezen: het aftellen stopt */
+el('klaar').addEventListener('click', stopAftellen);
+/* ook na Escape of 3 seconden: de nieuwe ronde begint bovenaan */
+el('klaar').addEventListener('close', () => { stopAftellen(); el('p-spelen').scrollIntoView(); });
 
 
 
