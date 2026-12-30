@@ -112,14 +112,25 @@
   .roemQuick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .ghost2 { border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: inherit; font-size: .85rem; font-weight: 600; padding: 8px 12px; border-radius: 999px; cursor: pointer; min-height: 40px; }
   .ghost2:active { transform: scale(.97); }
-  .uitslagBox { margin-top: 14px; padding: 14px; border-radius: 18px; background: var(--green-soft); }
-  .uitslagKop { font-size: 1.15rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
-  .uitslagPunten { font-size: .92rem; font-weight: 600; margin-top: 6px; color: var(--muted); }
-  .uitslagBox.wacht { background: var(--chip); }
-  .uitslagBox.wacht .uitslagKop { color: var(--muted); }
-  .uitslagBox.wacht .uitslagPunten { color: var(--ink); font-weight: 600; }
-  .uitslagPunten.ok { color: var(--green); }
-  .uitslagPunten.no { color: var(--red); }
+  .uitslagBox { margin-top: 14px; padding: 18px 16px 14px; background: var(--ink); color: #fff; }
+  .uitslagBox dl, .uitslagBox p { margin: 0; }
+  .uitslagBox dl div, .bonRij { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .uitslagBox dl div { padding: 3px 0; }
+  .uitslagBox dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bonTitel { font-weight: 600; }
+  .uitslagBox hr { margin: 12px 0; border: 0; border-top: 2px dashed rgba(255,255,255,.35); }
+  .bonRij { font-weight: 600; line-height: 1.3; opacity: .8; }
+  .bonRij span { min-width: 0; overflow-wrap: anywhere; }
+  .bonRij small { display: block; font-size: .82rem; font-weight: 500; letter-spacing: 0; opacity: .8; }
+  .bonRij b { flex: none; font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .uitslagBox .bonRij.wint { margin-bottom: 8px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; opacity: 1; }
+  .bonRij.wint b { font-size: 2.6rem; line-height: 1; letter-spacing: -.04em; color: var(--gold); }
+  .uitslagBox .saveBtn { background: var(--gold); color: var(--ink); }
+  /* nog niet alles ingevuld */
+  .uitslagBox.wacht { background: var(--chip); color: var(--ink); }
+  .uitslagBox.wacht .bonTitel { font-size: 1.15rem; font-weight: 800; }
+  .uitslagBox.wacht #bon ul { margin-top: 6px; gap: 2px; font-weight: 500; }
+  .uitslagBox.wacht .saveBtn { background: var(--ink); color: #fff; }
   .saveBtn { width: 100%; min-height: 54px; margin-top: 14px; border: 0; border-radius: 16px; color: #fff; font: inherit; font-weight: 800; font-size: 1.05rem; background: var(--green); cursor: pointer; }
   .saveBtn:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; }
   .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
@@ -297,7 +308,6 @@
   .seg button, .bodwrap button, .chip, .names input { border-color: transparent; border-radius: 16px; }
   .bodval, .stepper, .uitslagBox, .board li, .srow { border-radius: 16px; }
   .sub-h, .colH, .tbl th { text-transform: none; letter-spacing: 0; font-size: .92rem; }
-  .uitslagPunten.ok { color: var(--ink); }
   .toast { white-space: nowrap; }
   @media (min-width: 860px) {
     /* stapnaam links, inhoud rechts */
@@ -478,12 +488,10 @@
     </div>
 
     <div class="uitslagBox" id="uitslagBox">
-      <div class="uitslagKop" id="winTxt">Vul de ronde in</div>
-      <div class="uitslagPunten" id="ptsTxt"></div>
-      <p class="note" id="uitleg"></p>
+      <div id="bon" aria-live="polite"></div>
+      <button type="button" id="save" class="saveBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ronde opslaan</button>
     </div>
     <div class="warn" id="waarsch"></div>
-    <button type="button" id="save" class="saveBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ronde opslaan</button>
   </section>
 </div>
 </div>
@@ -610,14 +618,14 @@ function compute() {
   if (el('vraagKleur').value !== '' && el('vraagKleur').value === el('troef').value) waarsch.push('Troef kan niet gevraagd worden.');
 
   const award = (list, amount) => list.forEach(i => { pts[i] += amount; });
-  let winners = [], uitleg = '', made = false;
+  let winners = [], titel = '', made = false;
 
   if (bod === 'pandur') {
     const u = el('pandurUitslag').value;
-    if (u === 'verloren') { winners = duoO; award(duoO, 5); award(duoB, -15); uitleg = 'Pandoer verloren: elke tegenstander krijgt 5 punten.'; }
-    else if (u === 'tafelverloren') { winners = duoO; award(duoO, 6); award(duoB, -18); uitleg = 'Pandoer op tafel verloren: elke tegenstander krijgt 6 punten.'; }
-    else if (u === 'tafel') { winners = duoB; award(duoB, 18); award(duoO, -6); uitleg = 'Pandoer op tafel: 18 punten, 6 per tegenstander.'; }
-    else { winners = duoB; award(duoB, 15); award(duoO, -5); uitleg = 'Pandoer gewonnen: 5 punten per tegenstander.'; }
+    if (u === 'verloren') { winners = duoO; award(duoO, 5); award(duoB, -15); titel = 'Pandoer verloren'; }
+    else if (u === 'tafelverloren') { winners = duoO; award(duoO, 6); award(duoB, -18); titel = 'Pandoer op tafel verloren'; }
+    else if (u === 'tafel') { winners = duoB; award(duoB, 18); award(duoO, -6); titel = 'Pandoer op tafel gewonnen'; }
+    else { winners = duoB; award(duoB, 15); award(duoO, -5); titel = 'Pandoer gewonnen'; }
     made = winners === duoB;
   } else {
     const thr = bodZit ? 90 : parseInt(bod, 10);
@@ -627,25 +635,26 @@ function compute() {
       if (made) {
         const pz = 2 + (alle ? 1 : 0);
         award(duoB, pz); award(duoO, -pz);
-        uitleg = 'Zitten gehaald: 2 punten per speler' + (alle ? ' plus 1 bonuspunt voor alle slagen.' : '.');
+        titel = 'Zitten voor 90 gehaald';
       } else {
         award(duoO, 2); award(duoB, -2);
-        uitleg = 'Zitten niet gehaald: tegenstanders krijgen 2 punten per speler.';
+        titel = 'Zitten voor 90 niet gehaald';
       }
     } else if (made) {
       winners = duoB;
       award(duoB, winPts(thr) + (alle ? 1 : 0)); award(duoO, -(winPts(thr) + (alle ? 1 : 0)));
-      uitleg = 'Bod ' + thr + ' gehaald: ' + winPts(thr) + ' punten per speler' + (alle ? ' plus 1 bonuspunt voor alle slagen.' : '.');
+      titel = 'Bod ' + thr + ' gehaald';
     } else {
       winners = duoO;
       award(duoO, winPts(thr)); award(duoB, -winPts(thr));
-      uitleg = 'Bod ' + thr + ' niet gehaald: tegenstanders krijgen ' + winPts(thr) + ' punten, het biedende duo verliest hetzelfde.';
+      titel = 'Bod ' + thr + ' niet gehaald';
     }
   }
-  return {bi, pa, duoB, duoO, bod, bodZit, roemB, winners, pts, made, uitleg, waarsch};
+  return {bi, pa, duoB, duoO, bod, bodZit, roemB, winners, pts, bonus: alle && bod !== 'pandur', titel, waarsch};
 }
 
 const names = list => list.map(nm).join(' en ');
+const opsomming = list => list.slice(0, -1).map(nm).join(', ') + (list.length > 1 ? ' en ' : '') + nm(list[list.length - 1]);
 const wint = list => list.length === 1 ? ' wint' : ' winnen';
 function drempel(vanaf) {
   if (vanaf <= 0) return 'Met deze roem is het bod niet haalbaar';
@@ -696,6 +705,20 @@ function syncSegs() {
   });
 }
 
+/* rekening: de opbouw van de punten, dan winnaars en verliezers */
+function buildBon(r) {
+  const verliezers = [0, 1, 2, 3].filter(i => !r.winners.includes(i));
+  const rij = (lijst, klas) => {
+    const p = r.pts[lijst[0]];
+    const rol = lijst.includes(r.bi) ? (lijst.length > 1 ? 'bieders' : 'bieder') : 'tegenstanders';
+    return '<p class="bonRij' + klas + '"><span>' + esc(opsomming(lijst)) + '<small>' + rol + '</small></span><b>' + (p > 0 ? '+' : '−') + Math.abs(p) + '</b></p>';
+  };
+  const kop = r.bonus
+    ? '<dl><div><dt>' + r.titel + '</dt><dd>' + (r.pts[r.bi] - 1) + '</dd></div><div><dt>Alle slagen</dt><dd>+1</dd></div></dl>'
+    : '<p class="bonTitel">' + r.titel + '</p>';
+  return kop + '<hr>' + rij(r.winners, ' wint') + rij(verliezers, '');
+}
+
 function calc() {
   buildSegs();
   syncSegs();
@@ -704,24 +727,14 @@ function calc() {
   el('drempelTxt').textContent = Number.isNaN(thrO) ? '' : drempel(142 - thrO + r.roemB);
   el('sp_titel').textContent = 'Roem van het bieders duo: ' + names(r.duoB);
   el('duoTxt').textContent = r.pa === null ? '' : 'Duo: ' + names(r.duoB) + '. Tegenstanders: ' + names(r.duoO) + '.';
-  el('winTxt').textContent = r.winners.length ? names(r.winners) + wint(r.winners) + ' deze ronde' : 'Vul de ronde in';
-  const parts = r.pts.map((p, i) => p ? nm(i) + ' ' + (p > 0 ? '+' : '') + p : null).filter(Boolean);
-  el('ptsTxt').textContent = parts.length ? parts.join(' · ') : r.uitleg;
-  el('ptsTxt').className = 'uitslagPunten ' + (r.made ? 'ok' : (r.bod === 'zit' ? '' : 'no'));
-  el('uitleg').textContent = r.uitleg;
   el('waarsch').textContent = r.waarsch.filter(w => w.startsWith('Zitten')).join(' ');
   const blockers = r.waarsch.filter(w => !w.startsWith('Zitten'));
   el('save').disabled = blockers.length > 0;
   el('uitslagBox').classList.toggle('wacht', blockers.length > 0);
-  if (blockers.length) {
-    el('winTxt').textContent = 'Vul de ronde in';
-    el('uitleg').textContent = '';
-    el('ptsTxt').style.whiteSpace = 'pre-line';
-    el('ptsTxt').textContent = blockers.map(b => '• ' + b).join('\n');
-    el('ptsTxt').className = 'uitslagPunten';
-  } else {
-    el('ptsTxt').style.whiteSpace = '';
-  }
+  const bon = blockers.length
+    ? '<p class="bonTitel">Nog invullen</p><ul>' + blockers.map(b => '<li>' + b + '</li>').join('') + '</ul>'
+    : buildBon(r);
+  if (el('bon').innerHTML !== bon) el('bon').innerHTML = bon;
   const pandNow = el('bod').value === 'pandur';
   el('uitslagWrap').hidden = pandNow;
   const missing = [0, 1, 2, 3].filter(i => { const v = (state.names[i] || '').trim(); return v === '' || v === 'Speler ' + (i + 1); }).length;
